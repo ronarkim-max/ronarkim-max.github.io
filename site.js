@@ -27,7 +27,7 @@
       const words = q.value.split(/[\s,]+/).map(flat).filter(Boolean); let n = 0;
       for (const x of items) { const ok = words.every(w => x.k.includes(w)) && (!kind || x.t[kind]); x.li.hidden = !ok; if (ok) n++; x.small.textContent = kind && ok ? `${kind} 위험 ${x.t[kind]}개` : x.was; }
       for (const g of groups) g.hidden = !$$('li', g).some(li => !li.hidden);
-      msg.textContent = !words.length && !kind ? '' : n ? `작업 ${n}종${kind ? `, ${kind} 위험이 있는 작업만` : ''}` : '맞는 작업이 없습니다. 낱말을 줄이거나 위험 종류를 풀어 보세요.';
+      msg.textContent = !words.length && !kind ? '' : n ? `${q.dataset.unit || '작업'} ${n}${q.dataset.cnt || '종'}${kind ? `, ${kind} 위험이 있는 작업만` : ''}` : q.dataset.unit ? `맞는 ${q.dataset.unit}가 없습니다. 낱말을 줄여 보세요.` : '맞는 작업이 없습니다. 낱말을 줄이거나 위험 종류를 풀어 보세요.';
     };
     q.addEventListener('input', draw); for (const b of kinds) b.addEventListener('click', () => { kind = kind === b.dataset.kind ? '' : b.dataset.kind; for (const x of kinds) x.setAttribute('aria-pressed', String(x.dataset.kind === kind)); draw(); }); if (q.value) draw();
   }

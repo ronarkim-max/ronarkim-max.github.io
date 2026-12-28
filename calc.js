@@ -117,7 +117,7 @@ function audit(S, a, today) {
   const units = [...new Map(U.map(r => [r.u, r.unit])).entries()], gap = units.filter(([u]) => !W.some(p => !(p.works || []).length || p.works.includes(u)));
   const none = nobody(a);
   need('join', none ? [!P.some(p => p.role === '관리감독자') && ['관리감독자가 참여자에 없습니다. 아직 근로자가 없으면 관리감독자가 참여합니다', 'join']] : [
-    !W.length ? ['참여한 근로자가 없습니다', 'join'] : gap.length && [`${gap.map(g => g[1]).join(', ')} 작업을 실제로 하는 근로자가 참여자에 없습니다`, 'join'],
+    !W.length ? ['참여한 근로자가 없습니다', 'join'] : gap.length && [`${gap.slice(0, 8).map(g => g[1]).join(', ')}${gap.length > 8 ? ` 외 ${gap.length - 8}개` : ''} 작업을 실제로 하는 근로자가 참여자에 없습니다`, 'join'],
     !D.ok(a.tour?.date) && !(a.tour?.skip || '').trim() && ['근로자와 함께 사업장을 순회 점검한 날짜가 없습니다', 'join'],
     !D.ok(a.tour?.date) && (a.tour?.skip || '').trim() && !(a.tour?.ways || []).length && ['순회 점검 대신 쓴 방법(설문조사, 면담 등)을 고르지 않았습니다', 'join'],
   ]);

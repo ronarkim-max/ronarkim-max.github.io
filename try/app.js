@@ -115,7 +115,7 @@ function audit(S, a, today) {
   const units = [...new Map(U.map(r => [r.u, r.unit])).entries()], gap = units.filter(([u]) => !W.some(p => !(p.works || []).length || p.works.includes(u)));
   const none = nobody(a);
   need('join', none ? [!P.some(p => p.role === '관리감독자') && ['관리감독자가 참여자에 없습니다. 아직 근로자가 없으면 관리감독자가 참여합니다', 'join']] : [
-    !W.length ? ['참여한 근로자가 없습니다', 'join'] : gap.length && [`${gap.map(g => g[1]).join(', ')} 작업을 실제로 하는 근로자가 참여자에 없습니다`, 'join'],
+    !W.length ? ['참여한 근로자가 없습니다', 'join'] : gap.length && [`${gap.slice(0, 8).map(g => g[1]).join(', ')}${gap.length > 8 ? ` 외 ${gap.length - 8}개` : ''} 작업을 실제로 하는 근로자가 참여자에 없습니다`, 'join'],
     !D.ok(a.tour?.date) && !(a.tour?.skip || '').trim() && ['근로자와 함께 사업장을 순회 점검한 날짜가 없습니다', 'join'],
     !D.ok(a.tour?.date) && (a.tour?.skip || '').trim() && !(a.tour?.ways || []).length && ['순회 점검 대신 쓴 방법(설문조사, 면담 등)을 고르지 않았습니다', 'join'],
   ]);
@@ -319,7 +319,7 @@ function xlsx(sheets, meta = {}) {
   ]);
 }
 
-return { STYLE, colName, serial, zip, sheetName, xlsx };
+return { STYLE, colName, serial, lines, zip, sheetName, xlsx };
 })();
 const $docs = (() => {
 const { KIND, SPOT, METHOD, CRIT, STEPNAME, D, isMatrix, level, fixes, status, used, keepUntil, needRule, fineFrom, tbm, count, nobody } = $engine;
@@ -456,7 +456,7 @@ return { esc, SHAPE, chip, groups, critTable, DOCS, render, needOf, fineNote, re
 })();
 const $book = (() => {
 const { KIND, METHOD, D, isMatrix, level, fixes, used, keepUntil } = $engine;
-const { colName } = $xlsx;
+const { colName, lines } = $xlsx;
 const { reflabel, DOCS } = $docs;
 const { certOf, certRows } = $cert;
 // 평가 한 건을 엑셀 시트 여덟 장으로 바꾼다 (인정을 신청할 수 없는 규모이면 인정심사 시트는 뺀다)
@@ -465,6 +465,8 @@ const { certOf, certRows } = $cert;
 
 
 const c = (v, s = 'cell') => ({ v, s }), lvs = L => L ? c(isMatrix(L.m) ? L.v : L.t, { high: 'high', mid: 'warn', low: 'low' }[L.band]) : c('', 'mid'), dt = s => D.ok(s) ? c(s, 'date') : c('', 'mid');
+// 엑셀은 한 줄의 높이가 409.5포인트를 넘지 못한다. 긴 조문은 항 사이에서 끊어 다음 줄로 넘긴다
+const cut = (L, w, top = 25) => { const o = []; let n = top + 1; for (const t of L) { const k = lines(t, w); if (n + k > top) { o.push([]); n = 0; } o.at(-1).push(t); n += k; } return o.map(x => x.join('\n')); };
 function sheets(S, a, X, today = '') {
   const mx = isMatrix(a.method), U = used(a), lv = (r, after) => { const L = level(a, r, after); return L ? { ...L, m: a.method } : null; };
   const info = n => [[c(`위험성평가표`, 'title')], [c(`사업장: ${S.co.name || ''}   |   ${KIND[a.kind].t}   |   실시일: ${a.start || ''}${a.end && a.end !== a.start ? ' ~ ' + a.end : ''}   |   담당자: ${a.mgr || ''}   |   평가 방법: ${METHOD[a.method].t}`, 'note')], []].slice(0, n);
@@ -493,7 +495,7 @@ function sheets(S, a, X, today = '') {
   for (const u of ids) for (const k of X.link[u]?.pre || []) for (const t of X.tab.pre[k].slice(1).join(' / ').split(' / ')) if (t.trim()) ck.push([c(X.units.find(x => x.id === u).name, 'bold'), c(t), ...Array.from({ length: 6 }, () => c('', 'mid'))]);
   const pre = ck.length > 4 ? { name: '작업 시작 전 점검', cols: [22, 60, 6, 6, 6, 6, 6, 6], rows: ck, merges: ['A1:H1', 'A2:H2'], freeze: 4, head: 4, dv: [{ ref: `C5:H${ck.length}`, list: ['O', 'X', '해당 없음'] }] } : null;
 
-  const seen = [...new Set(U.flatMap(r => (r.law || []).map(l => l[0].match(/^[^①-⑳ ]+/)[0])))].filter(k => X.law[k]), lw = [[c('근거 조문', 'title')], [c(X.basis, 'note')], [], ['조문', '제목', '원문'].map(h => c(h, 'head')), ...seen.map(k => [c(reflabel(k), 'bold'), c(X.law[k].t), c(X.law[k].n.map(([l, m, t]) => ' '.repeat(l * 2) + (m ? m + ' ' : '') + t).join('\n'))])];
+  const seen = [...new Set(U.flatMap(r => (r.law || []).map(l => l[0].match(/^[^①-⑳ ]+/)[0])))].filter(k => X.law[k]), lw = [[c('근거 조문', 'title')], [c(X.basis, 'note')], [], ['조문', '제목', '원문'].map(h => c(h, 'head')), ...seen.flatMap(k => cut(X.law[k].n.map(([l, m, t]) => ' '.repeat(l * 2) + (m ? m + ' ' : '') + t), 110).map((v, i) => [c(reflabel(k) + (i ? ' (이어서)' : ''), 'bold'), c(X.law[k].t), c(v)]))];
   const law = { name: '근거 조문', cols: [22, 26, 110], rows: lw, merges: ['A1:C1', 'A2:C2'], freeze: 4, head: 4, land: true };
   const R = !S.cert || certOf(S.co).can === 'n' ? [] : certRows(S, a, today || a.end || a.start), dn = Object.fromEntries(DOCS.map(d => [d.id, d.t])), ce = [[c('인정심사 준비', 'title')], [c('고용노동부 고시 제2026-73호 별표(2027. 1. 1.부터 신청하는 경우에 적용)의 심사 기준과 배점입니다. 기록이 있는지만 봅니다. 점수와 인정 여부는 안전보건공단이 정합니다.', 'note')], [], ['영역', '심사 기준', '배점', '기록', '채울 것', '보여 줄 서류', '메모'].map(h => c(h, 'head')), ...R.map(r => [c(r.area, 'bold'), c(r.t), c(r.pt, 'mid'), c(r.ok ? '있음' : '채울 것', 'mid'), c(r.miss.map(m => '· ' + m.m).join('\n')), c(r.docs.map(k => dn[k]).join('\n')), c('')])];
   const cert = R.length ? { name: '인정심사 준비', cols: [26, 46, 8, 11, 48, 30, 24], rows: ce, merges: ['A1:G1', 'A2:G2'], freeze: 4, head: 4, land: true, filter: `A4:G${ce.length}`, dv: [{ ref: `D5:D${ce.length}`, list: ['있음', '채울 것'] }] } : null;

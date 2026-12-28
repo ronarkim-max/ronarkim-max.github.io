@@ -31,7 +31,7 @@ img, svg { display: block; }
 h1 { font-size: 42px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; margin: 14px 0 16px; text-wrap: balance; }
 h2 { font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; margin: 64px 0 10px; }
 h3 { font-size: 19px; line-height: 1.45; font-weight: 700; margin: 32px 0 8px; }
-.lead { font-size: 19px; line-height: 1.8; max-width: 47em; } .lead .ref { font-size: 16px; white-space: nowrap; }
+.lead { font-size: 19px; line-height: 1.8; max-width: 47em; } .lead .ref { font-size: 16px; white-space: nowrap; } .lead + .tb { margin-top: 28px; }
 .note { color: var(--sub); font-size: 16px; max-width: 52em; margin-bottom: 18px; }
 .fact { display: flex; flex-wrap: wrap; gap: 6px 40px; margin-top: 18px; font-size: 16px; } .fact div { display: flex; gap: 12px; } .fact dt { color: var(--sub); white-space: nowrap; } .fact dd { font-weight: 500; }
 
@@ -152,3 +152,16 @@ table { border-collapse: collapse; width: 100%; }
   .lw:not([open]), section[aria-labelledby="lw"]:not(:has(.lw[open])), section:is([aria-labelledby="mr"], [aria-labelledby="nr"]) { display: none; } .lw summary::after { display: none; }
   .cite, .tb .cite { font-size: .9em; } .note, .src, .fact { font-size: 9pt; } .note { margin-bottom: 2.5mm; break-after: avoid; } .duty tbody th { font-size: 11pt; width: 26mm; } .duty li + li { margin-top: 1mm; } .risk .to, .risk .f li b { font-size: 8pt; } .cards small { font-size: 8.4pt; } .faq h3 { margin-top: 5mm; padding-top: 3mm; }
 }
+
+/* 안전보건 의무 (/duty/) */
+.by td p + p { margin-top: 9px; }
+.lw mark { background: #FFF1A8; color: inherit; padding: 1px 0; } .stk .yes { color: var(--act); } .tb.stk b.no { display: inline; color: var(--sub); font-weight: 500; } .num { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.top1 { margin-top: 22px; } .paper { margin: 20px 0 0; max-width: 420px; } .paper a { display: block; } .paper img { width: 100%; height: auto; background: #fff; border: 1px solid #9AA6AD; } .paper figcaption { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--sub); }
+.papers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 20px; align-items: start; } .papers .paper { margin: 0; max-width: none; } .grp h3 { margin-top: 36px; font-size: 21px; } .grp h3 small { font-weight: 400; font-size: 16px; color: var(--sub); margin-left: 10px; }
+.cards.dl li > div { display: flex; padding: 11px 4px; border-bottom: 1px solid var(--line); height: 100%; } .cards.dl li > div b { font-weight: 500; } .dt.two { columns: 2; column-gap: 40px; margin-top: 14px; } .dt.two li { break-inside: avoid; }
+@media (min-width: 861px) { .by tbody th { width: 30%; } .co tbody th { width: 22%; } .co td:nth-child(2) { width: 13%; white-space: nowrap; } .need tbody th { width: 46%; font-weight: 500; } .em tbody th { width: 34%; } .cy tbody th { width: 28%; } .cy td:nth-child(2) { width: 26%; } .day2 tbody th { width: 9em; } .fn3 tbody th { font-weight: 500; } .fn3 .r { width: 7.5em; } .fn3 .gr th, .need .gr th { width: auto; font-weight: 800; } .rt tbody th { width: 34%; } .stk.by tbody th a, .stk.cy tbody th a, .stk.fn3 tbody th a { white-space: normal; } }
+@media (max-width: 1000px) { .papers { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 389px) { .top nav { gap: 0; } .top nav a { padding: 7px 5px; font-size: 14.5px; letter-spacing: -.02em; } }
+@media (max-width: 349px) { .top nav a { padding: 7px 4px; font-size: 14px; } }
+@media (max-width: 860px) { .stk.fn3 tr:not(.gr) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; } .stk.fn3 tr:not(.gr) th { grid-column: 1 / -1; font-weight: 500; } .stk.fn3 td { margin: 0; } .stk.fn3 .w { grid-column: 1 / -1; } .stk.fn3 tr.lgt { grid-template-columns: 1fr; } .stk b.no { display: inline !important; } }
+@media (max-width: 720px) { .dt.two { columns: 1; } .paper { max-width: none; } .papers { gap: 18px 14px; } }
