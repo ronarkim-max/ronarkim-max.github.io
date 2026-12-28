@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ronarkim-max.github.io/sitemap.xml
+Sitemap: https://ronarkim-max.github.io/blank/sitemap.xml
