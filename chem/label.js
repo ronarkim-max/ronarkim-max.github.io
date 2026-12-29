@@ -329,8 +329,10 @@ function fit(el, min = 5) {
 }
 /** 용기 크기에 맞는 라벨지를 고른다. liter 용량(ℓ) */
 function pickSheet(liter) { const need = sizeOf(liter).area; if (need === null) return 'a14'; const L = SHEETS.map(s => sheetOf(s[0])).filter(s => s.cm2 >= need).sort((a, b) => a.cm2 - b.cm2); return L[0]?.id || ''; }
+/** 용기 용량 고르기와 그에 맞는 라벨지. 100㎖ 이하는 문구를 빼도 되므로 작은 칸을 쓴다(고시 제6조) */
+const VOL = [['0.1', '100㎖(100g) 이하'], ['1', '5ℓ 미만'], ['5', '5ℓ 이상 50ℓ 미만'], ['50', '50ℓ 이상 200ℓ 미만'], ['200', '200ℓ 이상 500ℓ 미만'], ['500', '500ℓ 이상']], sheetFor = v => v === '0.1' ? 'a21' : pickSheet(+v);
 
-return { esc, SHEETS, sheetOf, picMm, partsOf, labelHtml, labelPages, fit, pickSheet, sizeOf, PICNAME };
+return { esc, SHEETS, sheetOf, picMm, partsOf, labelHtml, labelPages, fit, pickSheet, VOL, sizeOf, PICNAME };
 })();
 const $labtool = (() => {
 const { CLASS, catName, catOf, fromH, tidy, readMsds, sizeOf, label } = $ghs;
