@@ -8,3 +8,8 @@
 @media (max-width: 1000px) { .tool-set { grid-template-columns: 230px minmax(0, 1fr); gap: 0 32px; } .tool-li { columns: 2; } }
 @media (max-width: 720px) { .tool-find { padding: 14px 16px 16px; } .tool-find input { flex: 1 1 100%; max-width: none; } .tool-set { display: block; padding: 22px 0; } .tool-set h2 { font-size: 22px; } .tool-set > div > p { margin-top: 4px; } .tool-set > div + div { margin-top: 10px; } .tool-li { column-gap: 18px; } .tool-li a { padding: 7px 0; } }
 @media (max-width: 349px) { .tool-li { columns: 1; } }
+/* 모눈공방 파일 목록(/materials/) */
+.gd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 18px; } .gd > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 20px; align-items: start; padding: 20px 0 22px; border-top: 1px solid var(--line); } .gd img { display: block; width: 112px; height: 112px; border: 1px solid var(--line); }
+.gd h3 { margin: 0; font-size: 19px; line-height: 1.4; } .gd h3 a { color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 5px; } .gd p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--sub); } .gd p.gp { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--ink); } .gd p.gp b { font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .gd h3 a:hover { text-decoration-color: var(--act); } }
+@media (max-width: 1000px) { .gd { gap: 0 32px; } } @media (max-width: 860px) { .gd { grid-template-columns: 1fr; } } @media (max-width: 420px) { .gd > li { grid-template-columns: 84px minmax(0, 1fr); gap: 0 14px; } .gd img { width: 84px; height: 84px; } .gd h3 { font-size: 18px; } }
