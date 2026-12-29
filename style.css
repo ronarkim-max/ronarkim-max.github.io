@@ -166,6 +166,7 @@ table { border-collapse: collapse; width: 100%; }
 @media (max-width: 430px) { .top nav { gap: 0; } .top nav a { padding: 7px 7px; } }
 @media (max-width: 389px) { .top nav a { padding: 7px 5px; font-size: 15px; letter-spacing: -.02em; } .brand { font-size: 17px; gap: 8px; } }
 @media (max-width: 349px) { .top nav a { padding: 7px 3px; font-size: 14.5px; } .brand { font-size: 15.5px; } .top .cta { padding: 6px 9px; } }
+@media (min-width: 861px) and (max-width: 1000px) { .fn3 .lgt .r { white-space: normal; } }
 @media (max-width: 860px) { .stk.fn3 tr:not(.gr) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; } .stk.fn3 tr:not(.gr) th { grid-column: 1 / -1; font-weight: 500; } .stk.fn3 td { margin: 0; } .stk.fn3 .w { grid-column: 1 / -1; } .stk.fn3 tr.lgt { grid-template-columns: minmax(0, 1fr); } .stk.fn3 tr.lgt td { white-space: normal; } .stk b.no { display: inline !important; } }
 @media (max-width: 720px) { .dt.two { columns: 1; } .paper { max-width: none; } .papers { gap: 18px 14px; } }
 
