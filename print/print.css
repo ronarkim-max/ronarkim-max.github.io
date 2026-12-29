@@ -1,0 +1,48 @@
+/* 무료 인쇄물(/print/). 색과 글씨는 사이트의 style.css 를 따른다. 화면은 책상 위의 종이, 인쇄는 종이만 */
+.print-lead { font-size: 19px; line-height: 1.8; max-width: 47em; }
+.print-app { display: grid; grid-template-columns: 300px minmax(0, 1fr); margin: 26px calc(var(--pad) * -1) 0; border-block: 1px solid var(--line); background: var(--desk); }
+.print-set { background: #fff; border-right: 1px solid var(--line); padding: 24px 24px 28px var(--pad); }
+.print-set > div { margin-bottom: 14px; }
+.print-set label { display: block; font-size: 16px; font-weight: 700; }
+.print-set :is(select, input[type="text"], input[type="number"], textarea) { display: block; width: 100%; margin-top: 4px; padding: 0 12px; height: 48px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 500; }
+.print-set textarea { height: auto; min-height: 112px; padding: 10px 12px; line-height: 1.6; resize: vertical; }
+.print-set .print-ck { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; } .print-ck input { width: 20px; height: 20px; margin: 0; accent-color: var(--act); }
+.print-act { display: grid; gap: 10px; margin-top: 4px; }
+.print-btn { min-height: 50px; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 5px; background: #fff; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform 140ms cubic-bezier(.23, 1, .32, 1), background-color 140ms ease; }
+.print-btn:active { transform: scale(.98); } .print-btn.print-go { background: var(--act); border-color: var(--act); color: #fff; } .print-btn:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .print-btn:hover { background: var(--soft); } .print-btn.print-go:hover { background: var(--blue); } }
+.print-msg { margin-top: 12px; min-height: 1.7em; font-size: 15px; line-height: 1.6; color: var(--sub); }
+.print-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-content: start; padding: 28px var(--pad) 32px 28px; max-height: 1080px; overflow-y: auto; transition: opacity 120ms ease; }
+.print-sheet { background: #fff; box-shadow: 0 0 0 1px #AEB8BE; } .print-sheet:only-child { grid-column: 1 / -1; width: 100%; max-width: 620px; margin: 0 auto; } .print-sheet.print-land { grid-column: 1 / -1; } .print-sheet.print-land:only-child { max-width: none; }
+.print-svg { display: block; width: 100%; height: auto; }
+.print-busy .print-out { opacity: .45; }
+
+.print-txt { max-width: 46em; } .print-txt :is(p, ul, ol) { margin-top: 12px; } .print-txt li { margin-top: 6px; padding-left: 18px; position: relative; } .print-txt li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 6px; height: 6px; background: var(--ink); }
+.print-txt ol { counter-reset: n; } .print-txt ol > li { counter-increment: n; padding-left: 28px; } .print-txt ol > li::before { content: counter(n) "."; width: auto; height: auto; top: 0; left: 0; background: none; font-weight: 700; }
+.print-tw { overflow-x: auto; margin: 18px 0 6px; max-width: 60em; } .print-tb { width: 100%; font-size: 16px; line-height: 1.6; } .print-tb :is(th, td) { text-align: left; vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line); } .print-tb thead th { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 15px; } .print-tb tbody th { font-weight: 700; }
+.print-tb.print-num :is(th, td) { text-align: center; padding: 8px 4px; font-variant-numeric: tabular-nums; }
+.print-rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; border-top: 1px solid var(--ink); } .print-rel a { display: block; height: 100%; padding: 12px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; } .print-rel b { display: block; } .print-rel small { display: block; font-size: 15px; line-height: 1.5; color: var(--sub); }
+@media (hover: hover) and (pointer: fine) { .print-rel a:hover { background: var(--soft); } .print-rel a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* 목차: 왼쪽에 종이 두 장, 오른쪽에 이름 */
+.print-jump { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; } .print-jump a { padding: 6px 0; font-weight: 700; }
+.print-grp { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 0 40px; align-items: start; margin-top: 52px; scroll-margin-top: 16px; } .print-grp h2 { grid-column: 1 / -1; margin: 0 0 14px; }
+.print-shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px; background: var(--desk); } .print-shelf a { display: block; background: #fff; box-shadow: 0 0 0 1px #AEB8BE; }
+.print-grp .print-rel { grid-template-columns: 1fr 1fr; }
+
+@media (max-width: 1000px) { .print-app { grid-template-columns: 260px minmax(0, 1fr); } .print-out { grid-template-columns: minmax(0, 1fr); } .print-rel { grid-template-columns: 1fr 1fr; } .print-grp { grid-template-columns: 240px minmax(0, 1fr); gap: 0 28px; } .print-grp .print-rel { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .print-lead { font-size: 17px; } .print-app { grid-template-columns: minmax(0, 1fr); } .print-set { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px var(--pad) 20px; }
+  .print-act { grid-template-columns: 1fr 1fr; } .print-act:not(:has([data-new])) { grid-template-columns: 1fr; } .print-out { max-height: none; padding: 18px var(--pad); gap: 16px; } .print-rel, .print-grp { grid-template-columns: minmax(0, 1fr); } .print-shelf { margin-bottom: 14px; }
+  .print-tb { font-size: 15.5px; } .print-tb :is(th, td) { padding-right: 12px; } .print-tb.print-num { font-size: 14.5px; } .print-tb.print-num :is(th, td) { padding: 7px 1px; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 0; } @page print-wide { size: A4 landscape; margin: 0; }
+  body:has(.print-land) { page: print-wide; } body { margin: 0; padding: 0; } @page print-list { size: A4 portrait; margin: 14mm; } body:not(:has(.print-app)) { page: print-list; } .print-shelf { max-width: 90mm; }
+  main:has(.print-app) > :not(.print-app), .print-set, .print-jump { display: none !important; }
+  .print-app, .print-out { display: block; margin: 0; padding: 0; border: 0; background: none; max-height: none; overflow: visible; }
+  .print-sheet, .print-sheet:only-child { width: 210mm; height: 296.9mm; max-width: none; margin: 0; overflow: hidden; box-shadow: none; break-after: page; break-inside: avoid; } .print-sheet:last-child { break-after: auto; }
+  .print-out .print-svg { width: 210mm; height: 297mm; } .print-sheet.print-land, .print-sheet.print-land:only-child { page: print-wide; width: 297mm; height: 209.9mm; } .print-out .print-land .print-svg { width: 297mm; height: 210mm; }
+  .print-svg * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

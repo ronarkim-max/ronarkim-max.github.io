@@ -1,0 +1,57 @@
+/* 달력과 날짜 도구. 색은 달력 관습을 따른다: 빨강 = 쉬는 날, 파랑 = 토요일, 초록 = 손 없는 날. 변수는 사이트 style.css 의 것 */
+.cal-lead { font-size: 19px; line-height: 1.8; max-width: 47em; }
+.cal-p { max-width: 46em; margin-top: 12px; } .cal-note { max-width: 52em; margin-top: 12px; font-size: 16px; color: var(--sub); }
+.cal-hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cal-sun { color: var(--red); } .cal-sat { color: var(--act); }
+.cal-next { margin-top: 18px; padding: 12px 18px; border-left: 6px solid var(--yel); background: var(--soft); max-width: 50em; }
+.cal-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--act); border-radius: 5px; background: var(--act); color: #fff; font: inherit; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.cal-btn.cal-w { background: #fff; color: var(--ink); border-color: var(--ink); } .cal-btn:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) { .cal-btn:hover { background: var(--blue); } .cal-btn.cal-w:hover { background: var(--soft); } }
+
+/* 인쇄 달력 위의 고르는 줄 */
+.cal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 26px 0 14px; } .cal-bar label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 500; } .cal-bar input { width: 20px; height: 20px; accent-color: var(--act); } .cal-bar select { height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.cal-sheet { background: #fff; } .cal-hdr { border-bottom: 3px solid var(--ink); } .cal-big { display: flex; align-items: baseline; gap: 8px; font-size: 22px; font-weight: 700; } .cal-big b { font-size: 68px; line-height: 1.1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .cal-big span:first-child { margin-right: 6px; color: var(--sub); }
+.cal-m { width: 100%; table-layout: fixed; border-collapse: collapse; } .cal-m th { padding: 7px 0; font-size: 15px; font-weight: 700; text-align: left; padding-left: 10px; border-bottom: 1px solid var(--ink); }
+.cal-m td { position: relative; height: 104px; padding: 7px 8px 6px 10px; vertical-align: top; border: 1px solid var(--line); border-top: 0; font-size: 14.5px; line-height: 1.35; } .cal-m td:first-child, .cal-m th:first-child { border-left: 0; } .cal-m td:last-child { border-right: 0; }
+.cal-m td b { display: inline-block; font-size: 24px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; } .cal-lu { position: absolute; top: 11px; right: 8px; font-size: 13.5px; color: var(--sub); font-variant-numeric: tabular-nums; } .cal-x { background: var(--soft); }
+.cal-ho, .cal-te, .cal-fr { display: block; } .cal-ho { font-weight: 700; color: var(--red); } .cal-te { color: var(--ink); } .cal-fr { color: var(--grn); } .cal-sh { display: none; } .cal-now { box-shadow: inset 0 0 0 3px var(--yel); }
+.cal-no-lu .cal-lu, .cal-no-te .cal-te, .cal-no-fr .cal-fr { display: none; }
+.cal-key { display: none; }
+.cal-pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-weight: 700; }
+
+/* 열두 달 한 장 */
+.cal-year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 32px; } .cal-yt { margin-bottom: 14px; padding-bottom: 4px; border-bottom: 3px solid var(--ink); font-size: 44px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.cal-view { margin-top: 18px; } .cal-year p { margin-bottom: 2px; font-size: 20px; font-weight: 800; } .cal-year p a { color: var(--ink); } .cal-mini { width: 100%; table-layout: fixed; border-collapse: collapse; } .cal-mini th, .cal-mini td { height: 27px; padding: 0; text-align: center; font-size: 15px; line-height: 27px; font-variant-numeric: tabular-nums; } .cal-mini th { font-size: 13.5px; font-weight: 500; border-bottom: 1px solid var(--line); } .cal-hd { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.cal-hl { columns: 4; column-gap: 32px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 14.5px; line-height: 1.6; } .cal-hl li { break-inside: avoid; } .cal-hl b { display: inline-block; min-width: 6.7em; font-variant-numeric: tabular-nums; }
+
+/* 짧은 답과 표 */
+.cal-brief { margin: 26px 0 0; border-top: 3px solid var(--ink); max-width: 60em; } .cal-brief div, .cal-out div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0 20px; padding: 11px 0; border-bottom: 1px solid var(--line); } .cal-brief dt, .cal-out dt { font-weight: 700; } .cal-brief dd { font-weight: 500; }
+.cal-tb { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 16px; line-height: 1.55; } .cal-tb th, .cal-tb td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } .cal-tb thead th { font-size: 15px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); } .cal-tb tbody th { font-weight: 700; } .cal-tb .cal-r { text-align: right; font-variant-numeric: tabular-nums; } .cal-nw { white-space: nowrap; } .cal-tb .cal-off { color: var(--red); font-weight: 700; } .cal-mid { max-width: 60em; }
+.cal-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; align-items: start; } .cal-3 .cal-tb { font-size: 15.5px; } .cal-3 .cal-tb :is(th, td) { padding: 6px 8px 6px 0; }
+.cal-li { margin-top: 12px; max-width: 46em; } .cal-li li { position: relative; padding-left: 18px; margin-top: 6px; } .cal-li li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 6px; height: 6px; background: var(--ink); }
+
+/* 계산 도구 */
+.cal-tool { margin: 24px 0; padding: 20px 24px 24px; background: var(--soft); border: 1px solid var(--line); border-top: 6px solid var(--yel); } .cal-tool h2, .cal-tool h3 { margin: 0 0 12px; font-size: 21px; } .cal-in { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; } .cal-in label { display: block; font-size: 16px; font-weight: 700; } .cal-in :is(input, select) { display: block; width: 210px; max-width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font: inherit; font-weight: 500; } .cal-in .cal-wide, .cal-in .cal-wide input { width: 330px; }
+.cal-tool output { display: block; margin-top: 18px; } .cal-ans { font-size: 30px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .cal-out { margin-top: 10px; border-top: 1px solid var(--ink); max-width: 46em; } .cal-out div { padding: 9px 0; } .cal-out small { display: block; font-size: 15px; color: var(--sub); }
+.cal-go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 14px; border-top: 1px solid var(--ink); } .cal-go a { display: block; height: 100%; padding: 13px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; } .cal-go b { display: block; } .cal-go small { display: block; font-size: 15px; line-height: 1.5; color: var(--sub); }
+@media (hover: hover) and (pointer: fine) { .cal-go a:hover { background: var(--soft); } .cal-go a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+
+@media (max-width: 1000px) { .cal-year { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cal-hl { columns: 3; } .cal-m td { height: 92px; } }
+@media (max-width: 720px) {
+  .cal-lead { font-size: 17px; } .cal-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; } .cal-hl { columns: 1; } .cal-mini th, .cal-mini td { height: 24px; line-height: 24px; font-size: 13.5px; } .cal-mini th { font-size: 12.5px; }
+  .cal-lo { display: none; } .cal-sh { display: inline; } .cal-key { display: block; } .cal-big { font-size: 19px; } .cal-big b { font-size: 52px; } .cal-m th { padding-left: 4px; } .cal-m td { height: 86px; padding: 4px 1px 4px 4px; font-size: 12px; letter-spacing: -.04em; } .cal-m td b { display: block; font-size: 19px; } .cal-lu { position: static; display: block; font-size: 11.5px; }
+  .cal-bar { gap: 4px 18px; } .cal-btn { flex: 1 1 100%; } .cal-brief div, .cal-out div { display: block; } .cal-tb { font-size: 15px; } .cal-tb th, .cal-tb td { padding-right: 9px; } .cal-3, .cal-go { grid-template-columns: 1fr; } .cal-tool { padding: 16px 16px 20px; } .cal-in { display: grid; grid-template-columns: minmax(0, 1fr); } .cal-in :is(input, select), .cal-in .cal-wide, .cal-in .cal-wide input { width: 100%; min-width: 0; } .cal-ans { font-size: 25px; }
+}
+@media (max-width: 480px) { .cal-t5 { font-size: 14px; } .cal-t5 th, .cal-t5 td { padding-right: 7px; } .cal-t5 :is(th, td):nth-child(4) { display: none; } .cal-t5 .cal-nw { white-space: nowrap; } }
+@media (max-width: 340px) { .cal-mini th, .cal-mini td { font-size: 12.5px; } .cal-year { gap: 20px 14px; } }
+
+/* 인쇄: 달력이 있는 쪽은 달력만, 달은 A4 가로 한 장, 한 해는 A4 세로 한 장 */
+@page cal-land { size: A4 landscape; margin: 9mm 10mm; }
+@page cal-port { size: A4 portrait; margin: 11mm 11mm; }
+@media print {
+  .cal-bar, .cal-tool, .cal-go, .cal-pn, .cal-next, .cal-key { display: none !important; }
+  main:has(> .cal-sheet) { padding: 0; } body:has(.cal-sheet) { page: cal-land; font-size: 9pt; line-height: 1.4; } body:has(.cal-one):not(:has(.cal-twelve)) { page: cal-port; } .cal-m tr { break-inside: avoid; } main:has(> .cal-sheet) > :not(.cal-sheet, .cal-twelve) { display: none !important; }
+  .cal-sheet { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .cal-sheet + .cal-sheet { break-before: page; } .cal-lo { display: inline; } .cal-sh { display: none; } .cal-now { box-shadow: none; }
+  .cal-hdr { border-bottom-width: .7mm; } .cal-big { font-size: 14pt; } .cal-big b { font-size: 40pt; line-height: 1; } .cal-m th { font-size: 10pt; padding: 1.2mm 0 1.2mm 2mm; } .cal-m td { height: 31mm; padding: 1.5mm 1.5mm 1mm 2mm; font-size: 8.5pt; letter-spacing: 0; border-color: #999; } .cal-r6 td { height: 25.6mm; } .cal-r4 td { height: 38mm; } .cal-m td b { display: inline-block; font-size: 16pt; } .cal-lu { position: absolute; display: inline; top: 2.4mm; right: 1.6mm; font-size: 8pt; }
+  .cal-yt { font-size: 32pt; margin-bottom: 4mm; } .cal-year { grid-template-columns: repeat(3, 1fr); gap: 5mm 8mm; } .cal-year p { font-size: 13pt; } .cal-year p a { color: inherit; } .cal-mini th, .cal-mini td { height: 5.6mm; line-height: 5.6mm; font-size: 9.5pt; } .cal-mini th { font-size: 8pt; } .cal-hl { columns: 3; margin-top: 4mm; padding-top: 2.5mm; font-size: 8pt; line-height: 1.55; }
+}

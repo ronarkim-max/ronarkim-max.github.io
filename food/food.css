@@ -1,0 +1,75 @@
+/* 음식점 도구. 색과 글자는 사이트의 style.css를 따르고, 종이는 실제 크기의 비율 그대로 화면에 줄여 보인다 */
+.food-lead { font-size: 19px; line-height: 1.75; max-width: 44em; }
+.food-sec { margin-top: 56px; } .food-sec > h2 { margin-top: 0; } .food-sec > h3 { margin: 28px 0 4px; }
+.food-sec p, .food-sec li { max-width: 48em; } .food-sec p + p { margin-top: 10px; }
+.food-ul { margin: 10px 0 4px; } .food-ul li { position: relative; padding: 4px 0 4px 18px; } .food-ul li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 7px; height: 2px; background: var(--ink); }
+.food-ol { margin: 14px 0 4px; counter-reset: n; border-top: 1px solid var(--ink); } .food-ol li { counter-increment: n; position: relative; padding: 14px 0 14px 48px; border-bottom: 1px solid var(--line); max-width: none; } .food-ol li::before { content: counter(n); position: absolute; left: 4px; top: 10px; font-size: 24px; font-weight: 800; line-height: 1.45; } .food-ol p { max-width: 48em; }
+.food-note { margin-top: 12px; font-size: 15.5px; color: var(--sub); max-width: 50em; }
+
+/* 표 */
+.food-tw { margin: 16px 0 8px; } .food-tb { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+.food-tb th, .food-tb td { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); } .food-tb thead th { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 15px; } .food-tb tbody th { font-weight: 700; }
+.food-tb .food-r { width: 5.6em; padding-right: 8px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .food-tb small { display: block; font-size: 14.5px; font-weight: 400; color: var(--sub); }
+.food-num tbody th { font-weight: 500; } .food-two tbody th { width: 27%; }
+.food-ex { margin: 12px 0; border-left: 4px solid var(--ink); padding: 4px 0 4px 18px; font-weight: 500; } .food-ex p + p { margin-top: 4px; }
+
+/* 목차 */
+.food-idx { margin-top: 26px; border-top: 3px solid var(--ink); } .food-idx li { border-bottom: 1px solid var(--line); } .food-idx a { display: grid; grid-template-columns: 15em 1fr; gap: 0 24px; padding: 15px 4px; color: var(--ink); text-decoration: none; } .food-idx b { font-size: 19px; line-height: 1.5; color: var(--act); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) { .food-idx a:hover { background: var(--soft); } .food-idx a:hover b { text-decoration-thickness: 2px; } }
+.food-next { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 12px; } .food-next a { display: inline-block; padding: 6px 0; font-weight: 700; }
+
+/* 도구: 왼쪽에서 적고 오른쪽 종이에서 본다 */
+.food-desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; } .food-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .food-one { grid-template-columns: minmax(0, 1fr); }
+.food-form { padding: 20px 22px 24px; background: var(--soft); border: 1px solid var(--line); border-top: 6px solid var(--yel); } .food-lead + .food-form { margin-top: 24px; } .food-form noscript { font-weight: 700; }
+.food-form .food-h { margin: 30px 0 8px; font-size: 19px; line-height: 1.5; } .food-form fieldset { min-width: 0; margin: 0; }
+.food-form input:not([type=checkbox]):not([type=radio]), .food-form select { display: block; width: 100%; height: 48px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 500; font-size: 17px; line-height: 1.4; }
+.food-form input::placeholder { color: #6C7880; opacity: 1; } .food-form :is(input[type=checkbox], input[type=radio]) { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--act); }
+.food-fd { display: block; flex: 1 1 190px; min-width: 0; } .food-fd > span { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; } .food-fs { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 16px; } .food-fs:first-child { margin-top: 0; }
+.food-btn { min-height: 48px; padding: 8px 20px; border: 1.5px solid var(--ink); border-radius: 4px; font-family: inherit; font-weight: 700; font-size: 17px; line-height: 1.4; cursor: pointer; } .food-b { background: var(--act); border-color: var(--act); color: #fff; } .food-w { background: #fff; color: var(--ink); } .food-x { min-height: 40px; padding: 4px 2px; border: 0; background: none; color: var(--act); font-size: 15.5px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .food-b:hover { background: var(--blue); } .food-w:hover { background: #E6ECEF; } .food-x:hover { color: var(--ink); } }
+.food-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .food-opt { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; } .food-fs + .food-opt, .food-rows + .food-opt { margin-top: 18px; } .food-form > .food-opt:first-child { margin-top: 0; }
+.food-rad, .food-ck { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; } .food-rad input, .food-ck input { margin-top: .22em !important; } .food-ck { font-size: 16px; line-height: 1.55; }
+.food-cks { border-top: 1px solid var(--line); } .food-cks .food-ck { border-bottom: 1px solid var(--line); }
+.food-row { border: 0; border-bottom: 1px solid var(--ink); padding: 0 0 12px; margin: 0 0 16px !important; } .food-rh { display: flex; gap: 14px; align-items: center; } .food-rh input { flex: 1; min-width: 0; } .food-form .food-rh .food-nm { font-weight: 800; }
+.food-ig { display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 8px; margin-top: 8px; } .food-os { display: grid; gap: 8px; } .food-mini { display: flex; flex-wrap: wrap; gap: 0 18px; margin: -4px 0; }
+.food-dev { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; } .food-dev + .food-dev { margin-top: 12px; } .food-dev .food-fd { flex-basis: 130px; } .food-dev .food-x { min-height: 48px; }
+.food-msg { margin-top: 12px; font-size: 16px; } .food-msg ul { margin-bottom: 8px; } .food-msg li { padding: 8px 12px; background: #FFF6BF; } .food-msg li + li { margin-top: 4px; } .food-small { margin-top: 10px; font-size: 15px; color: var(--sub); }
+.food-ans { display: block; margin-top: 16px; padding: 12px 0 0; border-top: 1px solid var(--ink); font-size: 16px; } .food-ans > b { display: block; font-size: 22px; font-weight: 800; line-height: 1.45; letter-spacing: -.02em; } .food-row .food-ans { margin-top: 12px; border-top-color: var(--line); } .food-row .food-ans > b { font-size: 19px; } .food-ans strong { font-weight: 700; } .food-s-late, .food-s-over { color: var(--red); } .food-s-now { color: var(--grn); }
+.food-txt { margin: 0; padding: 14px 16px; min-height: 52px; background: #fff; border: 1px solid var(--line); font-family: inherit; font-weight: 400; font-size: 16px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.food-meals { margin-top: 12px; } .food-meals > div { display: grid; grid-template-columns: 7em minmax(0, 12em); align-items: center; gap: 12px; } .food-meals > div + div { margin-top: 8px; }
+.food-menu { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 10px; } .food-menu summary { cursor: pointer; padding: 6px 0; line-height: 1.6; } .food-menu summary b { font-weight: 800; } .food-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; } .food-chips label { cursor: pointer; } .food-chips input { position: absolute; opacity: 0; pointer-events: none; } .food-chips span { display: block; padding: 7px 13px; border: 1.5px solid #8A979F; border-radius: 4px; background: #fff; font-size: 16px; line-height: 1.5; } .food-chips input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; } .food-chips input:focus-visible + span { outline: 3px solid var(--act); outline-offset: 2px; }
+.food-off { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip-path: inset(50%); }
+
+/* 종이. --mm 은 화면에 줄여 보인 종이에서의 1밀리미터 */
+.food-out { min-width: 0; } @media (min-width: 1001px) { .food-out { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; } }
+.food-stage { container-type: inline-size; }
+.food-paper, .food-board { container-type: inline-size; width: 100%; background: #fff; border: 1px solid #8A979F; color: #000; } .food-paper + .food-paper, .food-board + .food-board { margin-top: 18px; }
+.food-in { --mm: calc(100cqw / 210); aspect-ratio: 210 / 296.6; padding: calc(var(--mm) * 11) calc(var(--mm) * 11) calc(var(--mm) * 9); font-size: calc(var(--mm) * 3.4); line-height: 1.4; display: flex; flex-direction: column; overflow: hidden; } .food-a4l .food-in { --mm: calc(100cqw / 297); aspect-ratio: 297 / 209.6; }
+.food-ph { margin-bottom: 1em; } .food-ph > b { display: block; font-size: 1.95em; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; } .food-ph p { display: flex; flex-wrap: wrap; gap: .3em 1.8em; margin-top: .5em; } .food-kv { white-space: nowrap; } .food-blank { display: inline-block; padding: 0 .3em; border-bottom: .09em solid #000; font-weight: 700; }
+.food-ct { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1em; flex: 1 1 auto; } .food-ct :is(th, td) { border: calc(var(--mm) * .25) solid #333; padding: .2em .35em; text-align: center; vertical-align: middle; font-weight: 400; overflow-wrap: anywhere; } .food-ct thead th { background: #EDF1F3; font-weight: 700; } .food-ct tbody th { font-weight: 700; } .food-ct small { display: block; font-size: .8em; font-weight: 400; } .food-ct .food-q { text-align: left; } .food-ct .food-sun { color: #B00020; }
+.food-tt { font-size: .94em; } .food-tt :is(th, td) { padding: 0 .3em; } .food-tt tbody small { display: inline; font-size: .9em; } .food-sp tbody tr { height: calc(var(--mm) * 14.5); } .food-ht tbody tr { height: calc(var(--mm) * 10); } .food-ht, .food-al { flex: 0 0 auto; }
+.food-al { font-size: .92em; } .food-al thead th span { display: inline-block; writing-mode: vertical-rl; white-space: nowrap; letter-spacing: .02em; } .food-al thead th { height: calc(var(--mm) * 23); } .food-al thead th:first-child { height: auto; } .food-al tbody tr { height: calc(var(--mm) * 7.4); } .food-al tbody th { text-align: left; }
+.food-pn { margin-top: .9em; font-size: .9em; } .food-memo { flex: 0 0 calc(var(--mm) * 30); margin-top: .8em; padding: .5em .7em; border: calc(var(--mm) * .25) solid #333; }
+
+/* 원산지 표시판: 60포인트 = 21.17mm, 음식명 30포인트 = 10.58mm. --k 는 늘린 배수(1배 아래로 줄지 않는다) */
+.food-half { position: relative; --mm: calc(100cqw / 297); --k: 1; aspect-ratio: 297 / 209.9; overflow: hidden; } .food-half + .food-half { border-top: 1px dashed #B5BFC5; } .food-bin { position: absolute; inset: 0; padding: calc(var(--mm) * 9) calc(var(--mm) * 11); display: flex; flex-direction: column; }
+.food-bt { flex: none; margin-bottom: calc(var(--mm) * 4); padding-bottom: calc(var(--mm) * 3); border-bottom: calc(var(--mm) * 1.2) solid #000; font-size: calc(var(--mm) * 23); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; text-align: center; }
+.food-bb { flex: 1; min-height: 0; } .food-it { padding: calc(var(--mm) * 1.6 * var(--k)) 0; } .food-it + .food-it { border-top: calc(var(--mm) * .4) solid #777; } .food-in-n { font-size: calc(var(--mm) * 10.8 * var(--k)); line-height: 1.25; font-weight: 700; } .food-in-o { font-size: calc(var(--mm) * 21.3 * var(--k)); line-height: 1.16; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+
+@media (max-width: 1000px) { .food-desk, .food-wide { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .food-lead { font-size: 17.5px; } .food-form { padding: 16px 14px 20px; margin: 0 -6px; } .food-idx a { grid-template-columns: 1fr; padding: 13px 2px; }
+  .food-stk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .food-stk, .food-stk tbody, .food-stk tr, .food-stk th, .food-stk td { display: block; width: auto !important; } .food-stk tbody { border-top: 3px solid var(--ink); } .food-stk tr { padding: 11px 0; border-bottom: 1px solid var(--line); } .food-stk :is(th, td) { border: 0; padding: 0; } .food-stk td { margin-top: 3px; } .food-stk td[data-l]::before { content: attr(data-l) " "; font-size: 14.5px; color: var(--sub); }
+  .food-num { font-size: 15px; } .food-num :is(th, td) { padding-right: 6px; } .food-tb.food-num .food-r { width: 3.9em; padding-right: 0; padding-left: 9px; white-space: normal; }
+}
+@media (max-width: 420px) { .food-ig { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr); } .food-form input:not([type=checkbox]):not([type=radio]) { padding: 0 9px; font-size: 16px; } }
+
+@page food-a4 { size: 210mm 297mm; margin: 0; } @page food-a4l { size: 297mm 210mm; margin: 0; } @page food-a3 { size: 297mm 420mm; margin: 0; }
+@media print {
+  .food-form, .food-next { display: none !important; } .food-tb { font-size: 9pt; } .food-tb tr { break-inside: avoid; } .food-sec { margin-top: 7mm; }
+  .sheet:has(.food-out) > :not(.food-desk) { display: none !important; } .sheet:has(.food-out) { padding: 0; } .food-desk { display: block; margin: 0; } .food-out { position: static; max-height: none; overflow: visible; }
+  /* 바깥 상자까지 같은 종이 이름을 주어야 첫 장이 비지 않는다 */
+  :is(html, body, .sheet, .food-desk, .food-out):has(.food-a4) { page: food-a4; } :is(html, body, .sheet, .food-desk, .food-out):has(:is(.food-a4l, .food-a42)) { page: food-a4l; } :is(html, body, .sheet, .food-desk, .food-out):has(.food-a3) { page: food-a3; }
+  .food-paper, .food-board { border: 0; margin: 0 !important; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .food-paper:last-child, .food-board:last-child { break-after: auto; }
+  .food-paper.food-a4 { page: food-a4; width: 210mm; } .food-paper.food-a4l { page: food-a4l; width: 297mm; } .food-board { width: 297mm; } .food-board.food-a3 { page: food-a3; } .food-board.food-a42 { page: food-a4l; } .food-half + .food-half { border-top: 0; } .food-a42 .food-half { break-after: page; } .food-a42:last-child .food-half:last-child { break-after: auto; } .food-a42 { break-after: auto; }
+}

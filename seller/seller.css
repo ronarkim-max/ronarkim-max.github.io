@@ -1,0 +1,57 @@
+/* 온라인 판매자 도구. 색과 글자는 사이트의 style.css 변수를 따른다. 계산 결과는 정산서처럼 보인다 */
+.seller-lead { font-size: 19px; line-height: 1.8; max-width: 47em; }
+.seller-p { max-width: 46em; margin-top: 12px; }
+.seller-note { max-width: 52em; margin-top: 12px; font-size: 16px; color: var(--sub); }
+.seller-key { max-width: 50em; margin: 22px 0; padding: 16px 22px; border-left: 6px solid var(--yel); background: var(--soft); }
+.seller-list, .seller-step { max-width: 46em; margin-top: 12px; }
+.seller-list li { position: relative; margin-top: 6px; padding-left: 18px; }
+.seller-list li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 6px; height: 6px; background: var(--ink); }
+.seller-step { counter-reset: s; } .seller-step li { counter-increment: s; position: relative; margin-top: 14px; padding-left: 40px; }
+.seller-step li::before { content: counter(s); position: absolute; left: 0; top: .1em; width: 27px; height: 27px; border-radius: 50%; background: var(--act); color: #fff; font-weight: 700; font-size: 15px; line-height: 27px; text-align: center; }
+
+/* 표 */
+.seller-tb { margin: 18px 0 6px; font-size: 16px; line-height: 1.6; max-width: 1000px; }
+.seller-tb :is(th, td) { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); }
+.seller-tb thead th { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 15px; } .seller-tb tbody th { font-weight: 700; min-width: 8em; }
+.seller-tb .seller-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } @media (min-width: 721px) { .seller-tb .seller-r + td:not(.seller-r) { padding-left: 32px; } }
+.seller-keep { max-width: 520px; }
+
+/* 계산기: 왼쪽에 적고 오른쪽에서 정산서를 본다 */
+.seller-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); margin: 28px 0 14px; border: 1px solid var(--line); border-top: 6px solid var(--yel); background: var(--soft); }
+.seller-in { padding: 22px 28px 28px; } .seller-in h2 { margin: 0 0 14px; font-size: 21px; }
+.seller-fs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-items: end; } .seller-w, .seller-c, .seller-ks, .seller-mt { grid-column: 1 / -1; }
+.seller-calc label { display: block; font-size: 16px; font-weight: 700; line-height: 1.45; } .seller-u { position: relative; display: block; }
+.seller-calc :is(input:not([type="checkbox"]), select) { display: block; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 500; font-size: 17px; }
+.seller-u input { padding-right: 38px !important; text-align: right; font-variant-numeric: tabular-nums; } .seller-u i { position: absolute; right: 13px; top: 0; font-style: normal; line-height: 48px; color: var(--sub); pointer-events: none; }
+.seller-calc [aria-invalid="true"] { border-color: var(--red) !important; box-shadow: 0 0 0 1px var(--red); }
+.seller-calc .seller-c { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-weight: 500; cursor: pointer; } .seller-c input { flex: none; width: 21px; height: 21px; margin: 2px 0 0; accent-color: var(--act); }
+.seller-ks { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 2px 24px; } .seller-ks legend { font-weight: 700; font-size: 16px; padding: 0; }
+.seller-calc output { display: block; padding: 24px 28px 28px; border-left: 1px solid var(--line); background: #fff; }
+.seller-one { grid-template-columns: 1fr; } .seller-one output { border-left: 0; border-top: 1px solid var(--line); } .seller-one .seller-fs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .seller-one .seller-w { grid-column: auto; } .seller-one .seller-bill { max-width: 520px; }
+.seller-big { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; }
+.seller-bill { margin-top: 14px; font-size: 16px; line-height: 1.5; border-top: 2px solid var(--ink); } .seller-bill caption { text-align: left; padding: 10px 0 6px; font-size: 15px; color: var(--sub); }
+.seller-bill th { text-align: left; font-weight: 400; padding: 7px 14px 7px 0; } .seller-bill td { text-align: right; padding: 7px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seller-sum :is(th, td) { font-weight: 800; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); } .seller-sub :is(th, td) { color: var(--sub); }
+.seller-grid { margin-top: 18px; font-size: 16px; line-height: 1.5; border-top: 2px solid var(--ink); } .seller-grid :is(th, td) { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; } .seller-grid :is(th, td):first-child { padding-left: 0; text-align: left; } .seller-grid tbody th { font-weight: 400; } .seller-grid.seller-last tbody tr:last-child :is(th, td) { font-weight: 800; border-top: 1px solid var(--ink); }
+.seller-mr { display: grid; align-items: end; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; } .seller-mr + .seller-mr { margin-top: 10px; } .seller-mr label { font-size: 15px; font-weight: 500; }
+.seller-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; } .seller-say { font-size: 15px; font-weight: 700; color: var(--grn); }
+.seller-btn { min-height: 46px; padding: 8px 20px; border: 2px solid var(--ink); border-radius: 5px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+.seller-btn:active { transform: scale(.98); } @media (hover: hover) and (pointer: fine) { .seller-btn:hover { background: var(--soft); } }
+.seller-text { margin: 0; max-width: 60em; font: 400 16px/1.75 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+
+/* 목차: 팔기 전부터 팔 때까지의 순서 */
+.seller-road { margin-top: 34px; border-top: 3px solid var(--ink); } .seller-road > li { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0 32px; border-bottom: 1px solid var(--ink); } .seller-road h2 { margin: 17px 0; font-size: 22px; }
+.seller-road ul li + li { border-top: 1px solid var(--line); } .seller-road a { display: block; padding: 16px 4px; color: var(--ink); text-decoration: none; } .seller-road b { display: block; font-size: 18px; color: var(--act); } .seller-road small { display: block; margin-top: 2px; font-size: 16px; line-height: 1.55; color: var(--sub); }
+@media (hover: hover) and (pointer: fine) { .seller-road a:hover { background: var(--soft); } .seller-road a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+
+@media (max-width: 1000px) { .seller-calc { grid-template-columns: 1fr; } .seller-calc output { border-left: 0; border-top: 1px solid var(--line); } .seller-one .seller-fs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .seller-in, .seller-calc output { padding: 18px 16px 22px; } .seller-lead { font-size: 18px; } .seller-key { padding: 14px 16px; }
+  .seller-tb:not(.seller-keep), .seller-tb:not(.seller-keep) :is(tbody, tr, th, td) { display: block; } .seller-tb:not(.seller-keep) thead { display: none; }
+  .seller-tb:not(.seller-keep) { border-top: 3px solid var(--ink); } .seller-tb:not(.seller-keep) tr { padding: 12px 0; border-bottom: 1px solid var(--line); } .seller-tb:not(.seller-keep) :is(th, td) { border: 0; padding: 0; }
+  .seller-tb:not(.seller-keep) td, .seller-tb:not(.seller-keep) td.seller-r { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 0 10px; margin-top: 5px; padding: 0; text-align: left; white-space: normal; } .seller-tb:not(.seller-keep) td::before { content: attr(data-l); font-size: 14.5px; line-height: 1.75; color: var(--sub); }
+  .seller-road > li { display: block; } .seller-road h2 { margin: 18px 0 2px; } .seller-mr { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 12px; border-bottom: 1px solid var(--line); } .seller-mr > :first-child { grid-column: 1 / -1; } .seller-mr label { font-size: 14px; }
+}
+@media (max-width: 420px) { .seller-fs { gap: 14px 12px; } .seller-one .seller-fs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .seller-one .seller-w { grid-column: 1 / -1; } .seller-calc label { font-size: 15px; } .seller-f:has(select, [type="date"]) { grid-column: 1 / -1; } .seller-calc .seller-mr input { padding: 0 7px; font-size: 16px; } .seller-grid, .seller-bill { font-size: 15px; } .seller-grid :is(th, td) { padding-left: 8px; } .seller-big { font-size: 21px; } }
+@media (max-width: 360px) { .seller-fs, .seller-one .seller-fs { grid-template-columns: minmax(0, 1fr); } }
+@media print { .seller-calc { display: block; } }

@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   /* 빨간 시트. inside 면 상자 안에서만 움직인다 */
   function sheet(box, inside) {
-    const g = $('.grip', box); let y = inside ? parseFloat(box.dataset.y || 118) : innerHeight * .5;
+    const g = $('.grip', box); let y = inside ? parseFloat(box.dataset.y || 118) : innerHeight * .5; if (inside && box.dataset.y === 'line') { const r = document.createRange(); r.selectNodeContents(document.createTreeWalker($('.law', box), 4).nextNode()); y = Math.round(r.getClientRects()[0].bottom - box.getBoundingClientRect().top) + 5; } // 첫 줄만 보이게
     const max = () => (inside ? box.clientHeight : innerHeight) - 14, min = () => (inside ? 14 : ($('.tools', box)?.getBoundingClientRect().bottom || 60) + 10);
     const put = v => { y = Math.min(max(), Math.max(min(), v)); box.style.setProperty('--y', y + 'px'); g.setAttribute('aria-valuenow', Math.round(100 - y / max() * 100)); };
     put(y); g.onpointerdown = e => { g.setPointerCapture(e.pointerId); const s = e.clientY - y; g.onpointermove = m => put(m.clientY - s); g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; }; e.preventDefault(); };

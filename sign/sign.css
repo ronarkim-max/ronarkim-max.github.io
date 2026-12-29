@@ -1,0 +1,64 @@
+/* 안전보건표지 쪽. 모든 이름은 sign- 으로 시작하고 색은 사이트 style.css 의 변수를 쓴다 */
+.sign-lead { font-size: 19px; line-height: 1.8; max-width: 47em; }
+.sign-note { margin-top: 12px; color: var(--sub); font-size: 16px; max-width: 52em; }
+.sign-sec > p { max-width: 52em; } .sign-sec > p + .sign-tw, .sign-tw + p { margin-top: 16px; } .sign-sec > h3 + p { margin-bottom: 12px; }
+.sign-ul li { position: relative; padding-left: 16px; max-width: 52em; } .sign-ul li + li { margin-top: 8px; } .sign-ul li::before { content: ""; position: absolute; left: 0; top: .74em; width: 6px; height: 6px; background: var(--act); }
+
+/* 단추 */
+.sign-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; } .sign-go small { flex: 1 1 14em; font-size: 15px; line-height: 1.6; color: var(--sub); }
+.sign-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 9px 20px; border: 2px solid var(--act); border-radius: 5px; background: var(--act); color: #fff; font-family: inherit; font-weight: 700; font-size: 17px; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.sign-btnw { background: #fff; border-color: var(--ink); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .sign-btn:hover { background: var(--blue); } .sign-btnw:hover { background: var(--soft); } }
+
+/* 표 */
+.sign-tw { overflow-x: auto; }
+.sign-tb { font-size: 16px; line-height: 1.6; } .sign-tb th, .sign-tb td { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.sign-tb thead th { border-top: 3px solid var(--ink); border-bottom-color: var(--ink); font-size: 15px; padding-block: 8px; white-space: nowrap; } .sign-tb tbody th { font-weight: 700; }
+.sign-st, .sign-ct, .sign-dt { width: auto; min-width: min(100%, 560px); } .sign-wide { width: max-content; min-width: 100%; } .sign-wide td, .sign-wide th { white-space: nowrap; } .sign-wide th:first-child { position: sticky; left: 0; background: #fff; } .sign-lead + .sign-tw { margin-top: 28px; }
+.sign-eq th { min-width: 8em; } .sign-chip { display: inline-block; width: 40px; height: 26px; vertical-align: -7px; margin-right: 8px; }
+
+/* 표지 한 쪽 */
+.sign-top { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: 24px 48px; margin-top: 24px; align-items: start; }
+.sign-face { padding: 28px; background: var(--soft); border: 1px solid var(--line); } .sign-face svg { width: 100%; height: auto; } .sign-facet { padding: 14px; }
+.sign-fact { margin-top: 20px; font-size: 16px; line-height: 1.6; border-top: 3px solid var(--ink); } .sign-fact div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .sign-fact dt { color: var(--sub); } .sign-fact dd { font-weight: 500; } .sign-fact small { font-weight: 400; font-size: 15px; color: var(--sub); }
+.sign-law li { padding: 12px 0; border-bottom: 1px solid var(--line); max-width: 56em; } .sign-law li:first-child { border-top: 1px solid var(--line); } .sign-law small { font-size: 15px; white-space: nowrap; }
+.sign-caps { display: flex; flex-wrap: wrap; gap: 8px; } .sign-caps a, .sign-ideas button { padding: 7px 12px; border: 1px solid var(--sub); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; text-align: left; text-decoration: none; cursor: pointer; } .sign-caps a:hover, .sign-ideas button:hover { background: var(--soft); }
+.sign-mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px 40px; margin-top: 16px; }
+.sign-pic { display: flex; gap: 16px; align-items: flex-start; color: var(--ink); text-decoration: none; } .sign-pic svg { flex: none; width: 76px; height: auto; } .sign-pic b { display: block; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .sign-pic small { display: block; font-size: 16px; line-height: 1.6; }
+.sign-near { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; }
+
+/* 목차 */
+.sign-jump { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; padding: 12px 0; border-block: 1px solid var(--line); font-weight: 500; }
+.sign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 26px 18px; margin-top: 22px; } .sign-grid a { display: flex; flex-direction: column; align-items: center; color: var(--ink); text-align: center; text-decoration: none; } .sign-grid svg { width: 108px; height: 108px; margin-bottom: 10px; } .sign-grid b { font-size: 16px; line-height: 1.4; } .sign-grid small { font-size: 14px; color: var(--sub); } .sign-grid a:hover b { text-decoration: underline; }
+.sign-grid5 { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); } .sign-grid5 svg { width: 200px; height: 125px; }
+.sign-pl { margin-top: 16px; } .sign-pl th { width: 27%; } .sign-pl td:last-child { white-space: nowrap; padding-right: 0; } .sign-few { display: flex; gap: 8px; margin-bottom: 4px; } .sign-few svg { width: 44px; height: 44px; } .sign-names small { font-size: 15px; color: var(--sub); }
+
+/* 인쇄 도구 */
+.sign-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; margin-top: 8px; } .sign-tool h2 { font-size: 22px; margin: 32px 0 12px; } .sign-tool [hidden] { display: none; }
+.sign-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ink); } .sign-tabs button { padding: 8px 13px; min-height: 44px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--ink); font-family: inherit; font-weight: 500; font-size: 16px; line-height: 1.4; cursor: pointer; } .sign-tabs [aria-pressed="true"] { border-color: var(--act); font-weight: 700; }
+.sign-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 4px; margin-top: 10px; } .sign-pick button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px; border: 2px solid transparent; border-radius: 5px; background: none; color: var(--ink); font-family: inherit; font-weight: 500; font-size: 14px; line-height: 1.35; cursor: pointer; } .sign-pick svg { width: 64px; height: 64px; } .sign-pick button:hover { background: var(--soft); } .sign-pick [aria-pressed="true"] { border-color: var(--ink); background: var(--soft); font-weight: 700; }
+.sign-left label { display: block; margin: 14px 0 4px; font-weight: 700; font-size: 16px; } .sign-ck label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 6px 0 0; font-weight: 500; cursor: pointer; } .sign-ck input { width: 20px; height: 20px; accent-color: var(--act); }
+.sign-left :is(textarea, select, input[type="text"]), .sign-calc input { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--sub); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 400; font-size: 17px; line-height: 1.5; } .sign-left textarea { resize: vertical; } .sign-left select:disabled { background: var(--desk); color: var(--sub); }
+.sign-ideas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .sign-ideas button { font-size: 15px; } .sign-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sign-right { align-self: start; position: sticky; top: 0; } .sign-sheets { display: grid; justify-content: center; gap: 12px; padding: 22px; background: var(--desk); border: 1px solid var(--line); } .sign-sheet { background: #fff; box-shadow: 0 1px 4px rgba(21, 25, 27, .25); } .sign-sheet svg { width: 100%; height: auto; max-height: 520px; } .sign-many { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sign-c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sign-many .sign-sheet svg { max-height: none; }
+.sign-say { margin-top: 14px; min-height: 3.4em; } .sign-warn { color: var(--red); font-weight: 700; } .sign-msg { min-height: 1.7em; margin-top: 8px; font-size: 16px; color: var(--grn); }
+.sign-calc { margin-top: 28px; padding: 22px 24px; background: var(--soft); border: 1px solid var(--line); } .sign-calc label { display: block; font-weight: 700; margin-bottom: 6px; } .sign-calc input { max-width: 180px; font-size: 22px; font-weight: 700; margin-bottom: 16px; } .sign-dt th, .sign-dt td { vertical-align: middle; } .sign-dt b { font-size: 20px; } .sign-mini { display: inline-block; vertical-align: middle; margin-right: 12px; } .sign-mini svg { width: 40px; height: 40px; }
+
+@media (max-width: 1000px) { .sign-tool { grid-template-columns: minmax(0, 1fr); } .sign-right { position: static; } .sign-top { grid-template-columns: minmax(200px, 280px) 1fr; gap: 24px 32px; } }
+@media (max-width: 720px) {
+  .sign-lead { font-size: 18px; } .sign-top { grid-template-columns: minmax(0, 1fr); } .sign-face { padding: 18px; } .sign-face svg { max-width: 230px; margin: 0 auto; } .sign-facet svg { max-width: none; } .sign-fact div { grid-template-columns: 6.6em 1fr; }
+  .sign-law small { white-space: normal; display: block; } .sign-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 22px 10px; } .sign-grid svg { width: 84px; height: 84px; } .sign-grid b { font-size: 15px; } .sign-grid5 { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } .sign-grid5 svg { width: 130px; height: 82px; }
+  .sign-tb { font-size: 15px; } .sign-st, .sign-ct, .sign-dt { min-width: 100%; } .sign-tb th, .sign-tb td { padding-right: 12px; } .sign-ct thead th, .sign-st thead th, .sign-c8 thead th, .sign-eq thead th { white-space: normal; } .sign-chip { display: block; margin: 0 0 4px; } .sign-eq th { min-width: 5em; } .sign-calc { padding: 18px 16px; } .sign-mini { display: block; margin: 0 0 4px; }
+  .sign-pl, .sign-pl tbody, .sign-pl tr, .sign-pl td, .sign-pl tbody th { display: block; width: auto; } .sign-pl thead { display: none; } .sign-pl tr { padding: 14px 0; border-bottom: 1px solid var(--line); } .sign-pl tbody th, .sign-pl td { padding: 0 0 6px; border: 0; } .sign-pl tbody th { font-size: 17px; } .sign-pl tbody { border-top: 3px solid var(--ink); }
+  .sign-sheets { padding: 14px; } .sign-tool .sign-go .sign-btn { flex: 1 1 auto; }
+}
+
+/* 종이로 뽑을 때: 표지를 그린 종이만 남기고, 여백 없이 실제 크기로 찍는다 */
+#sign-print { display: none; }
+@page sign-a4p { size: A4 portrait; margin: 0; } @page sign-a4l { size: A4 landscape; margin: 0; } @page sign-a3p { size: A3 portrait; margin: 0; } @page sign-a3l { size: A3 landscape; margin: 0; }
+@media print {
+  body.sign-on { background: #fff; } body.sign-on > * { display: none !important; } body.sign-on > #sign-print { display: block !important; }
+  .sign-paper { break-after: page; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .sign-paper:last-child { break-after: auto; } .sign-paper svg { display: block; }
+  .sign-a4p { page: sign-a4p; height: 296.8mm; } .sign-a4l { page: sign-a4l; height: 209.8mm; } .sign-a3p { page: sign-a3p; height: 419.8mm; } .sign-a3l { page: sign-a3l; height: 296.8mm; }
+  .sign-tw { overflow: visible; }
+}

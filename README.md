@@ -15,7 +15,15 @@ https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 회사의 안�
 | [/law/penalty/](https://ronarkim-max.github.io/law/penalty/) | 산업안전보건법 벌칙(징역, 벌금) 정리 |
 | [/forms/](https://ronarkim-max.github.io/forms/) | 위험성평가표, 작업 전 안전점검회의 일지 같은 무료 양식(엑셀, PDF) |
 | [/guide/](https://ronarkim-max.github.io/guide/) | 위험성평가를 언제, 누가, 어떤 순서로 하는지 |
-| [/blank/](https://ronarkim-max.github.io/blank/) | 법 조문 빈칸 문제(산업안전기사, 건설안전기사, 산업안전지도사) |
+| [/blank/](https://ronarkim-max.github.io/blank/) | 법 조문 빈칸 문제(산업안전기사, 건설안전기사, 산업안전지도사, 소방설비기사) |
+| [/tools/](https://ronarkim-max.github.io/tools/) | 무료 도구 전체 목록 |
+| [/sign/](https://ronarkim-max.github.io/sign/) | 안전보건표지를 원하는 크기로 만들어 인쇄 |
+| [/fire/](https://ronarkim-max.github.io/fire/) | 건물에 필요한 소방시설 찾기, 감지기·소화기·헤드 개수 계산, 화재안전기술기준(NFTC) 41개 요약 |
+| [/pay/](https://ronarkim-max.github.io/pay/) | 2027년 실수령액, 주휴수당, 퇴직금, 4대보험 계산과 근로계약서 만들기 |
+| [/cal/](https://ronarkim-max.github.io/cal/) | 2027년 달력 인쇄, 공휴일, 영업일과 날짜 계산 |
+| [/print/](https://ronarkim-max.github.io/print/) | 모눈종이, 한글과 숫자 쓰기, 스도쿠처럼 바로 인쇄하는 종이 47종 |
+| [/food/](https://ronarkim-max.github.io/food/) | 원산지 표시판, 위생 점검표, 식품위생법 과태료 |
+| [/seller/](https://ronarkim-max.github.io/seller/) | 스마트스토어와 쿠팡 수수료, 마진, 부가세 계산 |
 
 ## 틀린 곳을 찾았다면
 
