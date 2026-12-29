@@ -1,6 +1,6 @@
 # 모눈공방 안전보건 자료
 
-https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 회사의 안전 담당자가 찾는 자료를 작업, 업종, 화학물질, 조문별로 나누어 1,056쪽에 담았습니다. 무료이고 가입이 없습니다.
+https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 회사의 안전 담당자가 찾는 자료를 작업, 업종, 화학물질, 조문별로 나누어 1,098쪽에 담았습니다. 무료이고 가입이 없습니다.
 
 | 주소 | 들어 있는 것 |
 | --- | --- |
@@ -11,6 +11,7 @@ https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 회사의 안�
 | [/duty/](https://ronarkim-max.github.io/duty/) | 인원과 업종에 따라 회사가 해야 할 안전보건 의무와 과태료 |
 | [/duty/fine/](https://ronarkim-max.github.io/duty/fine/) | 산업안전보건법 과태료 금액표 |
 | [/law/](https://ronarkim-max.github.io/law/) | 산업안전보건법, 시행령, 시행규칙, 안전보건규칙의 조문 풀이와 숫자 기준 |
+| [/law/table/](https://ronarkim-max.github.io/law/table/) | 안전관리자 선임 기준, 교육시간, 작업계획서 내용처럼 자주 찾는 별표 41개를 표와 엑셀 파일로 |
 | [/law/penalty/](https://ronarkim-max.github.io/law/penalty/) | 산업안전보건법 벌칙(징역, 벌금) 정리 |
 | [/forms/](https://ronarkim-max.github.io/forms/) | 위험성평가표, 작업 전 안전점검회의 일지 같은 무료 양식(엑셀, PDF) |
 | [/guide/](https://ronarkim-max.github.io/guide/) | 위험성평가를 언제, 누가, 어떤 순서로 하는지 |
