@@ -14,9 +14,9 @@
 
   // 예시 글 복사. 클립보드를 쓸 수 없으면 글을 골라 두어 직접 복사하게 한다
   for (const b of $$('[data-copy]')) b.addEventListener('click', async () => {
-    const el = document.getElementById(b.dataset.copy), say = $('.cs', b.parentNode); let ok = true;
-    try { await navigator.clipboard.writeText(el.textContent); } catch { const r = document.createRange(), s = getSelection(); r.selectNodeContents(el); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch { ok = false; } }
-    say.textContent = ok ? '복사했습니다' : '글을 골라 두었습니다. Ctrl+C를 누르세요'; clearTimeout(b.t); b.t = setTimeout(() => { say.textContent = ''; }, 4000);
+    const el = document.getElementById(b.dataset.copy), hid = !!el.content, text = (el.content || el).textContent, say = $('.cs', b.parentNode); let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch { if (hid) { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove(); b.focus(); } else { const r = document.createRange(), s = getSelection(); r.selectNodeContents(el); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch { ok = false; } } }
+    say.textContent = ok ? '복사했습니다' : hid ? '복사하지 못했습니다. PDF 4쪽에 같은 글이 있습니다' : '글을 골라 두었습니다. Ctrl+C를 누르세요'; clearTimeout(b.t); b.t = setTimeout(() => { say.textContent = ''; }, 4000);
   });
 
   // 첫 화면: 이름으로 찾기와 위험 종류로 고르기
