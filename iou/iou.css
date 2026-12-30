@@ -1,0 +1,66 @@
+/* 차용증 묶음(/iou/). 왼쪽은 넣는 칸, 오른쪽은 바로 바뀌는 종이 */
+.iou-lead { font-size: 19px; line-height: 1.8; max-width: 47em; }
+.iou-sm { font-size: 15px; line-height: 1.6; color: var(--sub, #55616A); margin: 10px 0 0; max-width: 56em; }
+.iou-txt { max-width: 46em; } .iou-txt p, .iou-txt ol { margin-top: 12px; } .iou-tw + .iou-txt { margin-top: 18px; }
+.iou-txt ol { counter-reset: n; } .iou-txt li { counter-increment: n; position: relative; padding-left: 32px; margin-top: 8px; } .iou-txt li::before { content: counter(n) "."; position: absolute; left: 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.iou-work { display: grid; grid-template-columns: 372px minmax(0, 1fr); margin-top: 28px; border: 1px solid var(--line, #C6CFD4); border-top: 6px solid var(--yel, #F5CF00); }
+.iou-in { background: var(--soft, #F4F7F9); border-right: 1px solid var(--line, #C6CFD4); }
+.iou-in fieldset { min-width: 0; margin: 0; border: 0; border-bottom: 1px solid var(--line, #C6CFD4); padding: 18px 22px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; align-items: start; }
+.iou-in legend { float: left; grid-column: 1 / -1; padding: 0; font-size: 19px; font-weight: 800; }
+.iou-f { min-width: 0; } .iou-wide { grid-column: 1 / -1; } .iou-f > label, .iou-lb { display: block; font-size: 15.5px; line-height: 1.45; font-weight: 700; } .iou-f small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--sub, #55616A); }
+.iou-f :is(input:not([type="checkbox"]), select, textarea) { width: 100%; min-width: 0; height: 46px; margin-top: 4px; padding: 0 10px; border: 1.5px solid var(--ink, #15191B); border-radius: 4px; background: #fff; color: var(--ink, #15191B); font-family: inherit; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.iou-f textarea { height: auto; padding: 9px 10px; line-height: 1.5; resize: vertical; } .iou-f :is(input, select):disabled { background: #E3E8EB; border-color: #9AA6AD; color: #6B777F; }
+.iou-u { position: relative; display: block; } .iou-u input { padding-right: 32px !important; text-align: right; } .iou-u i { position: absolute; right: 11px; bottom: 0; line-height: 46px; font-style: normal; font-size: 15px; color: var(--sub, #55616A); pointer-events: none; }
+.iou-f > .iou-chk { display: flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 4px; font-size: 16px; font-weight: 500; } .iou-f > .iou-chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--act, #1763A6); }
+.iou-safe { padding: 16px 22px 20px; font-size: 15px; line-height: 1.6; color: var(--grn, #00714A); font-weight: 500; }
+.iou-view { min-width: 0; padding: 20px 26px 28px; }
+.iou-big { font-size: 27px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: 8px; } .iou-bad { color: var(--red, #C8102E); }
+.iou-say { font-size: 16px; line-height: 1.6; } .iou-say li { padding: 3px 0 3px 14px; border-left: 4px solid var(--yel, #F5CF00); } .iou-say li + li { margin-top: 6px; } .iou-say .iou-hot { border-color: var(--red, #C8102E); font-weight: 500; }
+.iou-go { display: flex; flex-wrap: wrap; gap: 10px; } .iou-say:not(:empty) + .iou-go { margin-top: 18px; }
+.iou-btn { min-height: 48px; padding: 9px 20px; border: 2px solid var(--act, #1763A6); border-radius: 5px; background: var(--act, #1763A6); color: #fff; font-family: inherit; font-size: 16.5px; font-weight: 700; line-height: 1.4; cursor: pointer; } .iou-btn2 { background: #fff; color: var(--ink, #15191B); border-color: var(--ink, #15191B); }
+.iou-get { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 14px; font-size: 16px; } .iou-get a { font-weight: 500; }
+
+/* 종이 */
+.iou-paper { max-width: 760px; margin-top: 20px; padding: 40px 42px; border: 1px solid #9AA6AD; font-size: 15.5px; line-height: 1.65; } .iou-paper b { font-weight: 700; }
+.iou-ttl { margin: 0 0 18px; text-align: center; font-size: 27px; letter-spacing: .02em; } .iou-ttl small { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--sub, #55616A); }
+.iou-sum { text-align: center; font-size: 18px; margin-bottom: 16px; }
+.iou-doc, .iou-who { width: 100%; margin-top: 14px; border-collapse: collapse; } .iou-doc :is(th, td), .iou-who :is(th, td) { border: 1px solid var(--ink, #15191B); padding: 7px 11px; text-align: left; vertical-align: top; } .iou-doc th { width: 142px; background: var(--soft, #F4F7F9); }
+.iou-who { table-layout: fixed; } .iou-who th { background: var(--soft, #F4F7F9); text-align: center; vertical-align: middle; } .iou-who :is(tbody th, thead th:first-child) { width: 110px; } .iou-who td { height: 40px; } .iou-sg td { height: 58px; } .iou-one th { width: 170px !important; }
+.iou-date { margin-top: 24px; text-align: center; font-size: 16.5px; } .iou-to { margin-top: 18px; text-align: right; font-size: 16.5px; } .iou-foot { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--sub, #55616A); }
+.iou-ln { display: inline-block; height: 1.2em; border-bottom: 1px solid var(--ink, #15191B); vertical-align: baseline; } .iou-ln0 { width: 0; border: 0; } .iou-ln1 { width: 38px; } .iou-ln2 { width: 104px; } .iou-ln3 { width: 210px; max-width: 100%; } .iou-ck { white-space: nowrap; margin-right: 10px; }
+.iou-ol { list-style: decimal; margin: 16px 0 0; padding-left: 24px; } .iou-ol li { padding: 4px 0 4px 4px; }
+.iou-h { font-size: 17px; margin: 26px 0 0; }
+.iou-sch { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; font-variant-numeric: tabular-nums; } .iou-sch :is(th, td) { border-bottom: 1px solid var(--line, #C6CFD4); padding: 6px 6px; text-align: right; } .iou-sch thead th { border-top: 2px solid var(--ink, #15191B); border-bottom-color: var(--ink, #15191B); } .iou-sch :is(th, td):first-child { text-align: center; } .iou-sch tfoot > tr > * { font-weight: 700; border-bottom: 4px double var(--ink, #15191B); }
+.iou-rec :is(th, td) { border: 1px solid #7E8B93 !important; text-align: center; } .iou-rec td { height: 34px; } .iou-cmp :is(th, td):first-child { text-align: left; } .iou-on td { font-weight: 700; background: #FFF6BF; }
+.iou-brk { margin-top: 36px; padding-top: 30px; border-top: 1px dashed #7E8B93; }
+
+/* 설명 */
+.iou-tw { overflow-x: auto; margin-top: 14px; } .iou-tb { font-size: 16px; line-height: 1.55; border-collapse: collapse; } .iou-tb :is(th, td) { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--line, #C6CFD4); text-align: left; vertical-align: top; } .iou-tb :is(th, td):last-child { padding-right: 0; } .iou-tb thead th { border-top: 3px solid var(--ink, #15191B); border-bottom-color: var(--ink, #15191B); font-size: 15px; white-space: nowrap; } .iou-tb tbody th { font-weight: 700; }
+.iou-num { font-variant-numeric: tabular-nums; } .iou-num :is(th, td) { white-space: nowrap; } .iou-num :is(td, thead th:not(:first-child)) { text-align: right; }
+.iou-2 tbody th { font-weight: 500; }
+.iou-rel, .iou-files, .iou-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; border-top: 1px solid var(--ink, #15191B); margin-top: 14px; } :is(.iou-rel, .iou-files, .iou-out) li { padding: 12px 0; border-bottom: 1px solid var(--line, #C6CFD4); } :is(.iou-rel, .iou-files, .iou-out) a { font-weight: 700; } :is(.iou-rel, .iou-files, .iou-out) span { display: block; font-size: 15px; line-height: 1.5; color: var(--sub, #55616A); }
+.iou-menu { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 28px; border-top: 6px solid var(--yel, #F5CF00); gap: 0 32px; } .iou-menu a { display: block; padding: 15px 4px 16px; border-bottom: 1px solid var(--line, #C6CFD4); color: var(--ink, #15191B); text-decoration: none; } .iou-menu b { display: block; font-size: 20px; line-height: 1.4; letter-spacing: -.01em; color: var(--act, #1763A6); } .iou-menu span { font-size: 15.5px; line-height: 1.5; color: var(--sub, #55616A); }
+@media (hover: hover) and (pointer: fine) { .iou-menu a:hover { background: var(--soft, #F4F7F9); } .iou-menu a:hover b { text-decoration: underline; text-underline-offset: 3px; } .iou-btn:hover { background: var(--blue, #0F4C82); } .iou-btn2:hover { background: var(--soft, #F4F7F9); } }
+
+@media (max-width: 1000px) { .iou-work { grid-template-columns: minmax(0, 1fr); } .iou-in { border-right: 0; } .iou-rel, .iou-files, .iou-out { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) {
+  .iou-lead { font-size: 17px; } .iou-in fieldset { padding: 16px 14px 20px; gap: 14px 12px; } .iou-safe { padding: 14px 14px 18px; } .iou-view { padding: 18px 14px 20px; } .iou-big { font-size: 23px; } .iou-btn { flex: 1 1 auto; padding: 9px 12px; } .iou-btn:first-child { flex-basis: 100%; }
+  .iou-paper { padding: 24px 12px; font-size: 14.5px; } .iou-ttl { font-size: 23px; } .iou-sum { font-size: 16px; } .iou-doc :is(th, td), .iou-who :is(th, td) { padding: 6px 7px; } .iou-doc th { width: 84px; } .iou-who :is(tbody th, thead th:first-child) { width: 74px; } .iou-one th { width: 110px !important; } .iou-ln1 { width: 26px; } .iou-ln2 { width: 78px; } .iou-ln3 { width: 130px; } .iou-sch { font-size: 12.5px; letter-spacing: -.02em; } .iou-sch :is(th, td) { padding: 6px 2px; }
+  .iou-rel, .iou-files, .iou-out, .iou-menu { grid-template-columns: 1fr; }
+  .iou-3, .iou-3 tbody { display: block; } .iou-3 thead { display: none; } .iou-3 tbody { border-top: 3px solid var(--ink, #15191B); } .iou-3 tr { display: block; padding: 11px 0; border-bottom: 1px solid var(--line, #C6CFD4); } .iou-3 :is(th, td) { display: block; border: 0; padding: 0; } .iou-3 td:last-child { font-size: 15px; color: var(--sub, #55616A); } .iou-cmp3 td { font-size: 15px; color: var(--ink, #15191B) !important; } .iou-cmp3 td::before { content: attr(data-h) ": "; font-weight: 700; }
+  .iou-num { font-size: 14.5px; } .iou-num :is(th, td) { padding-right: 12px; } .iou-tb.iou-num thead th { white-space: normal; vertical-align: bottom; } .iou-2 :is(th, td) { padding-right: 12px; font-size: 15px; } .iou-2 td { min-width: 104px; }
+}
+@media (max-width: 420px) { .iou-in fieldset { grid-template-columns: minmax(0, 1fr); } }
+
+/* 인쇄: 종이만 나온다 */
+@media screen and (max-width: 360px) { .iou-tw .iou-tb { font-size: 13px; } .iou-tw .iou-tb thead th { font-size: 13px; } .iou-tw .iou-tb :is(th, td) { padding-right: 8px; } .iou-tw .iou-tb :is(th, td):last-child { padding-right: 0; } }
+@page iou-a4 { size: A4 portrait; margin: 16mm 17mm 16mm; }
+@page iou-post { size: A4 portrait; margin: 20mm 17mm 40mm; }
+@media print {
+  main:has(.iou-work) > :not(.iou-work), .iou-in, .iou-say, .iou-go, .iou-get, .iou-view noscript { display: none !important; }
+  .iou-work, .iou-view, .iou-paper { display: block; margin: 0; padding: 0; border: 0; max-width: none; } .iou-paper { font-size: 10.5pt; line-height: 1.55; } body:has(.iou-paper) { page: iou-a4; } body:has(.iou-mail) { page: iou-post; } .iou-paper, .iou-paper * { overflow: visible; } .iou-paper { padding: 0 .3mm; }
+  .iou-ttl { font-size: 19pt; margin: 0 0 5mm; } .iou-ttl small { font-size: 10pt; } .iou-sum { font-size: 13pt; margin-bottom: 4mm; } .iou-doc, .iou-who { margin-top: 3.5mm; } .iou-doc :is(th, td), .iou-who :is(th, td) { border: .25mm solid #000; padding: 1.7mm 2.6mm; } .iou-doc th { width: 36mm; } .iou-paper th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .iou-doc tr, .iou-who, .iou-sch tr { break-inside: avoid; } .iou-who td { height: 8.5mm; } .iou-sg td { height: 14mm; } .iou-date { margin-top: 6mm; font-size: 11.5pt; } .iou-to { font-size: 11.5pt; } .iou-foot { font-size: 9pt; color: #333; } .iou-sch { font-size: 9.5pt; } .iou-sch :is(th, td) { padding: 1.2mm 1.6mm; } .iou-rec td { height: 7.6mm; } .iou-sch thead { display: table-header-group; } .iou-sch tfoot { display: table-row-group; }
+  .iou-brk { break-before: page; margin: 0; padding: 0; border: 0; } .iou-ln1 { width: 11mm; } .iou-ln2 { width: 30mm; } .iou-ln3 { width: 62mm; } .iou-h { break-after: avoid; }
+}

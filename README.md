@@ -1,6 +1,34 @@
-# 모눈공방 안전보건 자료
+# 모눈공방 무료 양식, 시험 자료, 안전보건 자료
 
-https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 회사의 안전 담당자가 찾는 자료를 작업, 업종, 화학물질, 조문별로 나누어 1,098쪽에 담았습니다. 무료이고 가입이 없습니다.
+https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 모두 무료이고 가입이 없습니다.
+
+## 양식, 계산기, 시험 자료
+
+| 주소 | 들어 있는 것 |
+| --- | --- |
+| [/templates/](https://ronarkim-max.github.io/templates/) | 무료 양식 전체. 워드와 엑셀 파일로 받거나 화면에서 채워 인쇄 |
+| [/hrdoc/](https://ronarkim-max.github.io/hrdoc/) | 사직서, 재직증명서, 경력증명서, 퇴직증명서, 연차 신청서, 시말서 |
+| [/poa/](https://ronarkim-max.github.io/poa/) | 위임장. 인감증명서, 주민등록 등초본, 가족관계증명서, 자동차, 부동산 |
+| [/quote/](https://ronarkim-max.github.io/quote/) | 견적서, 거래명세서, 발주서, 청구서, 영문 견적서, 비교 견적서 |
+| [/iou/](https://ronarkim-max.github.io/iou/) | 차용증, 이자 계산과 갚는 날짜표 |
+| [/budget/](https://ronarkim-max.github.io/budget/) | 2027년 엑셀 가계부와 엑셀 달력 |
+| [/yearend/](https://ronarkim-max.github.io/yearend/) | 2026년 귀속 연말정산 환급액 계산, 일정, 부양가족과 공제 조건 |
+| [/pay/](https://ronarkim-max.github.io/pay/) | 2027년 실수령액, 주휴수당, 퇴직금, 4대보험 계산과 근로계약서 만들기 |
+| [/exam/](https://ronarkim-max.github.io/exam/) | 자격증 무료 문제와 요약 전체 |
+| [/comhwal/](https://ronarkim-max.github.io/comhwal/) | 컴퓨터활용능력 실기 함수 137개. 예제 표와 수식 채점 |
+| [/kec/](https://ronarkim-max.github.io/kec/) | 전기기사 KEC 기준값 찾기. 접지, 절연저항, 전선 높이 |
+| [/codeq/](https://ronarkim-max.github.io/codeq/) | 정보처리기사 실기 C, Java, Python 코드 읽기 문제 |
+| [/fire/](https://ronarkim-max.github.io/fire/) | 건물에 필요한 소방시설 찾기, 감지기·소화기·헤드 개수 계산, 화재안전기술기준(NFTC) 41개 요약 |
+| [/cal/](https://ronarkim-max.github.io/cal/) | 2027년 달력 인쇄, 공휴일, 영업일과 날짜 계산 |
+| [/print/](https://ronarkim-max.github.io/print/) | 모눈종이, 한글과 숫자 쓰기, 스도쿠처럼 바로 인쇄하는 종이 47종 |
+| [/seller/](https://ronarkim-max.github.io/seller/) | 스마트스토어와 쿠팡 수수료, 마진, 부가세 계산 |
+| [/food/](https://ronarkim-max.github.io/food/) | 원산지 표시판, 위생 점검표, 식품위생법 과태료 |
+| [/sign/](https://ronarkim-max.github.io/sign/) | 안전보건표지를 원하는 크기로 만들어 인쇄 |
+| [/tools/](https://ronarkim-max.github.io/tools/) | 도구와 양식 전체 목록 |
+
+## 안전보건 자료
+
+회사의 안전 담당자가 찾는 자료를 작업, 업종, 화학물질, 조문별로 나누어 1,098쪽에 담았습니다.
 
 | 주소 | 들어 있는 것 |
 | --- | --- |
@@ -16,14 +44,6 @@ https://ronarkim-max.github.io/ 에 올라가는 파일입니다. 회사의 안�
 | [/forms/](https://ronarkim-max.github.io/forms/) | 위험성평가표, 작업 전 안전점검회의 일지 같은 무료 양식(엑셀, PDF) |
 | [/guide/](https://ronarkim-max.github.io/guide/) | 위험성평가를 언제, 누가, 어떤 순서로 하는지 |
 | [/blank/](https://ronarkim-max.github.io/blank/) | 법 조문 빈칸 문제(산업안전기사, 건설안전기사, 산업안전지도사, 소방설비기사) |
-| [/tools/](https://ronarkim-max.github.io/tools/) | 무료 도구 전체 목록 |
-| [/sign/](https://ronarkim-max.github.io/sign/) | 안전보건표지를 원하는 크기로 만들어 인쇄 |
-| [/fire/](https://ronarkim-max.github.io/fire/) | 건물에 필요한 소방시설 찾기, 감지기·소화기·헤드 개수 계산, 화재안전기술기준(NFTC) 41개 요약 |
-| [/pay/](https://ronarkim-max.github.io/pay/) | 2027년 실수령액, 주휴수당, 퇴직금, 4대보험 계산과 근로계약서 만들기 |
-| [/cal/](https://ronarkim-max.github.io/cal/) | 2027년 달력 인쇄, 공휴일, 영업일과 날짜 계산 |
-| [/print/](https://ronarkim-max.github.io/print/) | 모눈종이, 한글과 숫자 쓰기, 스도쿠처럼 바로 인쇄하는 종이 47종 |
-| [/food/](https://ronarkim-max.github.io/food/) | 원산지 표시판, 위생 점검표, 식품위생법 과태료 |
-| [/seller/](https://ronarkim-max.github.io/seller/) | 스마트스토어와 쿠팡 수수료, 마진, 부가세 계산 |
 
 ## 틀린 곳을 찾았다면
 
