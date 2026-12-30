@@ -1,0 +1,82 @@
+/* 급여 계산기 묶음(/yearend/). 왼쪽은 넣는 칸, 오른쪽은 영수증처럼 줄을 그은 결과 */
+.yearend-lead { font-size: 19px; line-height: 1.8; max-width: 47em; }
+.yearend-sm { font-size: 15px; line-height: 1.6; color: var(--sub, #55616A); margin: 8px 0 12px; max-width: 56em; }
+.yearend-txt { max-width: 46em; } .yearend-txt p, .yearend-txt ol { margin-top: 12px; } .yearend-tw + .yearend-txt { margin-top: 18px; }
+.yearend-txt ol { counter-reset: n; } .yearend-txt li { counter-increment: n; position: relative; padding-left: 32px; margin-top: 8px; } .yearend-txt li::before { content: counter(n) "."; position: absolute; left: 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.yearend-calc { display: grid; grid-template-columns: 316px minmax(0, 1fr); margin: 28px 0 0; border: 1px solid var(--line, #C6CFD4); border-top: 6px solid var(--yel, #F5CF00); }
+.yearend-in { padding: 20px 24px 26px; background: var(--soft, #F4F7F9); border-right: 1px solid var(--line, #C6CFD4); display: grid; gap: 14px; align-content: start; }
+.yearend-f { min-width: 0; } .yearend-f label { display: block; font-size: 16px; line-height: 1.45; font-weight: 700; } .yearend-f small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--sub, #55616A); }
+.yearend-f input, .yearend-f select { width: 100%; height: 46px; margin-top: 4px; padding: 0 12px; border: 1.5px solid var(--ink, #15191B); border-radius: 4px; background: #fff; color: var(--ink, #15191B); font-family: inherit; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.yearend-u { position: relative; display: block; } .yearend-u input { padding-right: 46px !important; text-align: right; } .yearend-u i { position: absolute; right: 12px; bottom: 0; line-height: 46px; font-style: normal; font-size: 15px; color: var(--sub, #55616A); pointer-events: none; }
+.yearend-out { padding: 20px 26px 26px; min-width: 0; }
+.yearend-big { font-size: 27px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .yearend-bad { color: var(--red, #C8102E); }
+.yearend-warn { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--red, #C8102E); font-weight: 500; }
+.yearend-lines { margin-top: 14px; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; } .yearend-lines th, .yearend-lines td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line, #C6CFD4); text-align: left; vertical-align: top; font-weight: 400; }
+.yearend-lines thead th { border-top: 2px solid var(--ink, #15191B); border-bottom-color: var(--ink, #15191B); font-size: 14.5px; font-weight: 700; padding-top: 7px; padding-bottom: 7px; } .yearend-lines tbody th { font-weight: 500; } .yearend-lines tbody td { color: var(--sub, #55616A); }
+.yearend-lines :is(th, td):last-child { padding-right: 0; text-align: right; white-space: nowrap; color: var(--ink, #15191B); } .yearend-lines tbody td:last-child { font-weight: 500; }
+.yearend-lines tfoot th, .yearend-lines tfoot td { font-weight: 700; font-size: 17px; } .yearend-lines tfoot tr:first-child > * { border-top: 1px solid var(--ink, #15191B); } .yearend-lines tfoot tr:last-child > * { border-bottom: 4px double var(--ink, #15191B); }
+
+.yearend-notes { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--sub, #55616A); } .yearend-notes li { position: relative; padding-left: 13px; } .yearend-notes li + li { margin-top: 5px; } .yearend-notes li::before { content: ""; position: absolute; left: 0; top: .72em; width: 5px; height: 5px; background: var(--sub, #55616A); }
+
+.yearend-tw { overflow-x: auto; margin-top: 14px; background: linear-gradient(to right, #fff 40%, rgba(255,255,255,0)) left center / 36px 100% no-repeat local, linear-gradient(to left, #fff 40%, rgba(255,255,255,0)) right center / 36px 100% no-repeat local, linear-gradient(to right, rgba(21,25,27,.2), rgba(21,25,27,0)) left center / 14px 100% no-repeat scroll, linear-gradient(to left, rgba(21,25,27,.2), rgba(21,25,27,0)) right center / 14px 100% no-repeat scroll; } .yearend-tb { font-size: 16px; line-height: 1.55; } .yearend-tb th, .yearend-tb td { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line, #C6CFD4); text-align: left; vertical-align: top; } .yearend-tb :is(th, td):last-child { padding-right: 0; } .yearend-tb thead th { border-top: 3px solid var(--ink, #15191B); border-bottom-color: var(--ink, #15191B); font-size: 15px; white-space: nowrap; } .yearend-tb tbody th { font-weight: 700; }
+.yearend-num { font-variant-numeric: tabular-nums; } .yearend-num :is(th, td) { white-space: nowrap; } .yearend-num :is(td, thead th:not(:first-child)) { text-align: right; } .yearend-num2 td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .yearend-7 td:nth-child(2) { font-weight: 700; }
+.yearend-rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; border-top: 1px solid var(--ink, #15191B); } .yearend-rel li { padding: 12px 0; border-bottom: 1px solid var(--line, #C6CFD4); } .yearend-rel a { font-weight: 700; } .yearend-rel span { display: block; font-size: 15px; line-height: 1.5; color: var(--sub, #55616A); }
+.yearend-menu { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 6px solid var(--yel, #F5CF00); gap: 0 32px; } .yearend-menu a { display: block; height: 100%; padding: 15px 4px 16px; border-bottom: 1px solid var(--line, #C6CFD4); color: var(--ink, #15191B); text-decoration: none; } .yearend-menu b { display: block; font-size: 20px; line-height: 1.4; letter-spacing: -.01em; color: var(--act, #1763A6); } .yearend-menu span { font-size: 15.5px; line-height: 1.5; color: var(--sub, #55616A); }
+@media (hover: hover) and (pointer: fine) { .yearend-menu a:hover { background: var(--soft, #F4F7F9); } .yearend-menu a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+
+
+
+.yearend-ul li { position: relative; padding-left: 16px; margin-top: 8px; max-width: 46em; } .yearend-ul li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; background: var(--yel, #F5CF00); outline: 1px solid var(--ink, #15191B); }
+.yearend-sec .yearend-tw + .yearend-tw { margin-top: 26px; } .yearend-sec > .yearend-sm { margin-top: 16px; }
+
+/* 넣는 칸: 묶음은 접고 펴고, 고르는 칸은 줄 전체가 눌린다 */
+.yearend-g { margin: 0 -24px; padding: 0 24px; border-bottom: 1px solid var(--line, #C6CFD4); } .yearend-g:last-of-type { border-bottom: 0; } .yearend-in:has(.yearend-g) { padding-top: 4px; gap: 0; } .yearend-g summary { cursor: pointer; min-height: 48px; padding: 11px 0; font-size: 17px; font-weight: 800; } .yearend-gi { display: grid; gap: 14px; padding-bottom: 20px; }
+.yearend-c { position: relative; padding-left: 32px; } .yearend-c input { position: absolute; left: 0; top: 8px; width: 22px; height: 22px; margin: 0; accent-color: var(--act, #1763A6); } .yearend-c label { display: block; min-height: 40px; padding: 7px 0; font-size: 16px; line-height: 1.5; font-weight: 500; cursor: pointer; } .yearend-c small { display: block; margin-top: -2px; font-size: 14px; line-height: 1.45; color: var(--sub, #55616A); }
+.yearend-wide { grid-template-columns: 1fr; } .yearend-wide .yearend-in { grid-template-columns: repeat(3, 1fr); gap: 2px 24px; border-right: 0; border-bottom: 1px solid var(--line, #C6CFD4); }
+.yearend-go { margin-top: 16px; } .yearend-btn { min-height: 48px; padding: 10px 24px; border: 2px solid var(--act, #1763A6); border-radius: 5px; background: var(--act, #1763A6); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.yearend-bar { display: none; }
+
+/* 결과의 둘째 표와 날짜표 */
+.yearend-two, .yearend-dates { margin-top: 22px; width: 100%; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; } .yearend-two :is(th, td), .yearend-dates :is(th, td) { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line, #C6CFD4); text-align: left; vertical-align: top; } .yearend-two thead > tr > *, .yearend-dates thead th { border-top: 2px solid var(--ink, #15191B); border-bottom-color: var(--ink, #15191B); font-size: 14.5px; font-weight: 700; } .yearend-two tbody th { font-weight: 500; } .yearend-two :is(th, td):last-child { padding-right: 0; }
+.yearend-two:not(.yearend-text) :is(th, td):nth-child(n+2) { text-align: right; } .yearend-two:not(.yearend-text) td:last-child { white-space: nowrap; font-weight: 500; } .yearend-text th { width: 23%; font-weight: 700 !important; } .yearend-text td:last-child { color: var(--sub, #55616A); }
+.yearend-dates { margin-top: 28px; } .yearend-dates thead th { border-top: 6px solid var(--yel, #F5CF00); } .yearend-dates tbody th { width: 11em; white-space: nowrap; font-weight: 700; } .yearend-dates td:last-child { white-space: nowrap; color: var(--sub, #55616A); }
+
+@media (max-width: 1000px) { .yearend-calc { grid-template-columns: minmax(0, 1fr); } .yearend-in { border-right: 0; border-bottom: 1px solid var(--line, #C6CFD4); grid-template-columns: 1fr 1fr; align-items: start; } .yearend-g { grid-column: 1 / -1; } .yearend-gi { grid-template-columns: 1fr 1fr; align-items: start; } .yearend-wide .yearend-in { grid-template-columns: 1fr 1fr; } .yearend-rel, .yearend-menu { grid-template-columns: 1fr 1fr; }
+  .yearend-bar { display: block; position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 12px 24px; background: var(--ink, #15191B); color: #fff; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; } }
+@media (max-width: 720px) {
+  .yearend-lead { font-size: 17px; } .yearend-in, .yearend-out { padding: 16px 16px 20px; } .yearend-in, .yearend-gi, .yearend-wide .yearend-in { grid-template-columns: minmax(0, 1fr); } .yearend-g { margin: 0 -16px; padding: 0 16px; } .yearend-bar { padding: 11px 16px; font-size: 17px; } .yearend-big { font-size: 23px; } .yearend-btn { width: 100%; }
+  .yearend-lines, .yearend-lines :is(tbody, tfoot) { display: block; } .yearend-lines { border-top: 2px solid var(--ink, #15191B); } .yearend-lines thead { display: none; } .yearend-lines tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0; border-bottom: 1px solid var(--line, #C6CFD4); } .yearend-lines :is(th, td) { display: block; border: 0 !important; padding: 0; } .yearend-lines tbody td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; font-size: 14.5px; } .yearend-lines tfoot { border-top: 1px solid var(--ink, #15191B); border-bottom: 4px double var(--ink, #15191B); } .yearend-lines tfoot tr:last-child { border-bottom: 0; }
+  .yearend-rel, .yearend-menu { grid-template-columns: 1fr; } .yearend-tb { font-size: 15px; } .yearend-tb :is(th, td) { padding-right: 10px; } .yearend-tb thead th { white-space: normal; font-size: 14px; line-height: 1.4; vertical-align: bottom; }
+  .yearend-two { font-size: 15px; } .yearend-two :is(th, td) { padding-right: 10px; } .yearend-two:not(.yearend-text) td { white-space: nowrap; }
+  :is(.yearend-text, .yearend-dates, .yearend-w3, .yearend-diff), :is(.yearend-text, .yearend-dates, .yearend-w3, .yearend-diff) tbody { display: block; } :is(.yearend-text, .yearend-dates, .yearend-w3, .yearend-diff) thead { display: none; } :is(.yearend-text, .yearend-dates, .yearend-w3, .yearend-diff) tbody { border-top: 3px solid var(--ink, #15191B); } :is(.yearend-text, .yearend-dates, .yearend-w3, .yearend-diff) tr { display: block; padding: 11px 0; border-bottom: 1px solid var(--line, #C6CFD4); } :is(.yearend-text, .yearend-dates, .yearend-w3, .yearend-diff) :is(th, td) { display: block; width: auto; border: 0; padding: 0; white-space: normal; } :is(.yearend-text, .yearend-w3) td:last-child, .yearend-diff td:nth-child(2) { color: var(--sub, #55616A); }
+  .yearend-w3 td[data-h]::before, .yearend-diff td[data-h]::before { content: attr(data-h) ": "; color: var(--sub, #55616A); font-size: 14px; }
+}
+@media (max-width: 420px) { .yearend-tb { font-size: 14px; } .yearend-tb :is(th, td) { padding-right: 7px; } .yearend-two { font-size: 14px; } .yearend-two :is(th, td) { padding-right: 7px; } }
+@media print { .yearend-calc { grid-template-columns: 1fr; border-width: 1px 0 0; } .yearend-in, .yearend-rel, .yearend-go, .yearend-bar { display: none !important; } .yearend-out { padding: 3mm 0; } .yearend-tw { overflow: visible; } }
+
+/* 넓은 화면: 넣는 칸이 길어도 결과가 따라온다. 목차는 묶음 이름을 왼쪽에 둔다 */
+@media (min-width: 1001px) { .yearend-calc:not(.yearend-wide) .yearend-out { position: sticky; top: 12px; align-self: start; } }
+.yearend-hub { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 28px; margin-top: 30px; padding-top: 14px; border-top: 2px solid var(--ink, #15191B); } .yearend-hub h2 { margin: 0; padding-top: 10px; font-size: 20px; } .yearend-hub .yearend-menu { margin: 0; border: 0; grid-template-columns: 1fr 1fr; } .yearend-hub a { padding: 10px 4px 13px; }
+@media (max-width: 720px) { .yearend-hub, .yearend-hub .yearend-menu { grid-template-columns: minmax(0, 1fr); } .yearend-hub { margin-top: 26px; } .yearend-num thead th { white-space: normal; } }
+@media (max-width: 359px) { .yearend-num { font-size: 13px; } .yearend-num :is(th, td) { padding-right: 5px; } }
+/* 좁은 화면: 네 칸짜리 결과표는 한 줄씩 풀고, 세 칸짜리는 글자를 줄인다 */
+@media (max-width: 460px) {
+  .yearend-four, .yearend-four tbody, .yearend-four tr, .yearend-four th { display: block; }
+  .yearend-four thead { display: none; } .yearend-four { border-top: 2px solid var(--ink, #15191B); }
+  .yearend-four tr { padding: 9px 0; border-bottom: 1px solid var(--line, #C6CFD4); }
+  .yearend-two.yearend-four tbody :is(th, td) { border: 0; padding: 1px 0; }
+  .yearend-two.yearend-four:not(.yearend-text) tbody td { display: flex; justify-content: space-between; gap: 12px; }
+  .yearend-four td::before { content: attr(data-h); color: var(--sub, #55616A); font-weight: 400; }
+}
+@media (max-width: 359px) {
+  .yearend-out { padding-left: 10px; padding-right: 10px; }
+  .yearend-two:not(.yearend-four) { font-size: 12.5px; }
+  .yearend-two:not(.yearend-four) :is(th, td) { padding-right: 3px; }
+  .yearend-two:not(.yearend-four):not(.yearend-text) td:not(:last-child) { white-space: normal; }
+}
+/* 인쇄: 이어서 볼 것은 제목까지 뺀다. 서류 목록 쪽은 목록만 찍는다 */
+@media print {
+  .yearend-sec:has(.yearend-rel) { display: none !important; }
+  main:has([data-yearend-print]) :is(.yearend-sec, .mn-tail, .yearend-lead) { display: none !important; }
+}
