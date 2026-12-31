@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://ronarkim-max.github.io/sitemap.xml
 Sitemap: https://ronarkim-max.github.io/blank/sitemap.xml
 Sitemap: https://ronarkim-max.github.io/tools/sitemap.xml
+Sitemap: https://ronarkim-max.github.io/map.xml
